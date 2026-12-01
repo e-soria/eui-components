@@ -1,0 +1,125 @@
+/*
+ * Tema de EUI: los tokens que leen las clases de sus componentes.
+ *
+ * Se importa una vez, después de Tailwind, en la hoja global del proyecto:
+ *   @import 'tailwindcss';
+ *   @import '../components/eui/theme.css';
+ *
+ * Tiene dos partes. El contrato (variantes y `@theme inline`) es igual en todos los proyectos y no
+ * se edita. Los valores (`:root`, al final) son lo único que cambia de un proyecto a otro: cada token
+ * apunta a un color de la paleta del proyecto, así EUI se ve como el resto de la app sin tocar sus
+ * componentes.
+ *
+ * `brand`, `subtle` y `highlight` son los `primary`, `secondary` y `accent` de shadcn con otro
+ * nombre, porque esos tres ya tienen otro significado en muchos proyectos (en WPilot, `primary` es
+ * el color del texto).
+ */
+
+@import 'tw-animate-css';
+
+/* EUI está calibrada en oscuro y sus pocas clases `dark:` son ajustes de ese modo: aplican siempre. */
+@custom-variant dark (&:where(:root, :root *));
+
+@theme inline {
+  --font-heading: var(--heading-font);
+  --text-xxs: 0.625rem;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-title-color: var(--title-color);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-deep: var(--brand-deep);
+  --color-subtle: var(--subtle);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-separator: var(--separator);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-green-color: var(--green-color);
+  --color-lime-color: var(--lime-color);
+  --color-blue-color: var(--blue-color);
+  --color-orange-color: var(--orange-color);
+  --color-teal-color: var(--teal-color);
+  --color-red-color: var(--red-color);
+  --color-purple-color: var(--purple-color);
+  --color-violet-color: var(--violet-color);
+  --color-amber-color: var(--amber-color);
+}
+
+/* Valores de WPilot: la paleta Graphite de `src/app/globals.css`, con el verde del logo como marca. */
+:root {
+  --heading-font: var(--font-display);
+
+  /* El contenido principal, un punto más claro que el sidebar (`--color-canvas`) para que se lea
+     como un panel sobre el fondo, como en el prototipo. */
+  --background: #0f0f0f;
+  --foreground: var(--color-primary);
+  --title-color: var(--color-primary);
+  --card: var(--color-surface);
+  --card-foreground: var(--color-primary);
+  --popover: var(--color-surface-muted);
+  --popover-foreground: var(--color-primary);
+
+  /* El botón principal pinta un degradado de `brand-soft` a `brand-deep` con `brand-glow` debajo.
+     WPilot es plano: sin brillo, y el degradado queda leve, del verde claro de hover al del logo. */
+  --brand: var(--color-accent);
+  --brand-foreground: var(--color-accent-contrast);
+  --brand-soft: var(--color-accent-hover);
+  --brand-deep: var(--color-accent);
+  --brand-glow: transparent;
+
+  --subtle: var(--color-glass-strong);
+  --subtle-foreground: var(--color-primary);
+  --muted: var(--color-surface-muted);
+  --muted-foreground: var(--color-secondary);
+  --highlight: var(--color-edge);
+  --highlight-foreground: var(--color-primary);
+  --destructive: var(--color-error);
+  --border: var(--color-edge);
+  /* Clears the 3:1 WCAG asks of a control boundary: 3.1:1 on `background`, 3.0:1 on `card`. Not the
+     prototype's `#4d4d4d`, which reads 2.2:1 on `card` and leaves an empty field without an edge. */
+  --input: #626262;
+  /* Fondo de los campos (Input, Select, Textarea); transparente: el campo toma el de su tarjeta. */
+  --input-background: transparent;
+  --separator: var(--color-edge);
+  --ring: var(--color-focus);
+
+  /* El sidebar: fondo de la columna, sus enlaces en gris y el elegido o bajo el mouse en blanco. */
+  --sidebar: var(--color-canvas);
+  --sidebar-foreground: var(--color-secondary);
+  --sidebar-accent: var(--color-glass-strong);
+  --sidebar-accent-foreground: var(--color-primary);
+  --sidebar-ring: var(--color-focus);
+
+  /* Tonos de badges, chips y fichas. Los que WPilot ya tiene salen de su paleta; el resto, de la de EUI. */
+  --green-color: var(--color-accent);
+  --blue-color: var(--color-info);
+  --amber-color: var(--color-warning);
+  --red-color: var(--color-error);
+  --lime-color: oklch(0.84 0.18 125);
+  --orange-color: oklch(0.72 0.11 52.92);
+  --teal-color: oklch(0.72 0.12 195);
+  --purple-color: oklch(0.81 0.115 280);
+  --violet-color: oklch(0.702 0.183 293.541);
+
+  /* Ancho que ocupa el sidebar a la izquierda de la `ActionBar`; el layout lo fija si hace falta. */
+  --action-bar-inset-left: 0px;
+}

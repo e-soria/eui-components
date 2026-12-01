@@ -1,0 +1,85 @@
+import { mergeProps } from '@base-ui/react/merge-props'
+import { useRender } from '@base-ui/react/use-render'
+import { ChevronRightIcon } from 'lucide-react'
+import type { ComponentProps } from 'react'
+
+import { cn } from '../utils/cn'
+
+/** Ruta de la pantalla actual («Servidores › Hetzner»); el de shadcn con la misma API. */
+export const Breadcrumb = ({
+  'aria-label': ariaLabel = 'Ruta de navegación',
+  className,
+  ...props
+}: ComponentProps<'nav'>) => (
+  <nav
+    data-slot="breadcrumb"
+    aria-label={ariaLabel}
+    className={cn('min-w-0', className)}
+    {...props}
+  />
+)
+
+/** La lista ordenada de pasos. */
+export const BreadcrumbList = ({ className, ...props }: ComponentProps<'ol'>) => (
+  <ol
+    data-slot="breadcrumb-list"
+    className={cn(
+      'flex min-w-0 flex-wrap items-center gap-1.5 text-sm break-words text-muted-foreground',
+      className,
+    )}
+    {...props}
+  />
+)
+
+/** Un paso de la ruta. */
+export const BreadcrumbItem = ({ className, ...props }: ComponentProps<'li'>) => (
+  <li
+    data-slot="breadcrumb-item"
+    className={cn('inline-flex min-w-0 items-center gap-1.5', className)}
+    {...props}
+  />
+)
+
+/** Un paso anterior, que lleva a su pantalla; con `render={<Link />}` usa el enlace del framework. */
+export const BreadcrumbLink = ({
+  className,
+  render,
+  ...props
+}: useRender.ComponentProps<'a'> & ComponentProps<'a'>) =>
+  useRender({
+    defaultTagName: 'a',
+    props: mergeProps<'a'>(
+      {
+        className: cn(
+          'cursor-pointer truncate rounded-sm transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50',
+          className,
+        ),
+      },
+      props,
+    ),
+    render,
+    state: { slot: 'breadcrumb-link' },
+  })
+
+/** El paso actual: no es enlace y lo anuncia `aria-current`. */
+export const BreadcrumbPage = ({ className, ...props }: ComponentProps<'span'>) => (
+  <span
+    data-slot="breadcrumb-page"
+    aria-current="page"
+    className={cn('truncate font-medium text-foreground', className)}
+    {...props}
+  />
+)
+
+/** El separador entre dos pasos; decorativo, el lector de pantalla ya lee la lista. */
+export const BreadcrumbSeparator = ({ children, className, ...props }: ComponentProps<'li'>) => (
+  <li
+    data-slot="breadcrumb-separator"
+    role="presentation"
+    aria-hidden="true"
+    className={cn('[&>svg]:size-3.5', className)}
+    {...props}
+  >
+    {children ?? <ChevronRightIcon />}
+  </li>
+)

@@ -1,0 +1,17 @@
+{
+  "name": "eui-components",
+  "version": "0.1.0",
+  "description": "EUI: componentes de React que se copian al proyecto con una CLI.",
+  "type": "module",
+  "bin": {
+    "eui": "bin/eui.mjs"
+  },
+  "files": [
+    "bin",
+    "registry"
+  ],
+  "engines": {
+    "node": ">=21"
+  },
+  "license": "MIT"
+}
