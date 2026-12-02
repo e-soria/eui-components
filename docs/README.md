@@ -66,6 +66,7 @@ La versión Preact cambia la base del comportamiento, no la API: cada primitiva 
 | `toggle-group` / `toggle` (ChipGroup) | `@zag-js/toggle-group` |
 | `collapsible` | `@zag-js/collapsible` |
 | `tabs` | `@zag-js/tabs` |
+| `toast` (Toast) | `@zag-js/toast` |
 | `progress` | `<div role="progressbar">` nativo con su ARIA |
 | `autocomplete` (Command) | `@zag-js/combobox`, en línea y siempre abierto |
 | `toolbar` (ActionBar) | Implementación propia del patrón toolbar de WAI-ARIA (Zag no lo tiene) |
@@ -99,6 +100,7 @@ Para la CSP estricta, el HTML del servidor no lleva atributos `style`: los popup
 - [FormErrorAlert](FormErrorAlert.md) — mensaje de error de un campo o de un formulario.
 - [Alert](Alert.md) — alerta en línea de error, éxito o aviso.
 - [HighlightMessage](HighlightMessage.md) — dato destacado de una pantalla, en ámbar.
+- [Toast](Toast.md) — aviso breve en una esquina que se cierra solo; `toast()` se llama desde cualquier sitio.
 - [LoadingSpinner](LoadingSpinner.md) — indicador de carga centrado.
 - [Progress](Progress.md) — barra de progreso de 0 a 100; el de shadcn sobre base-ui.
 - [TextField](TextField.md) — campo de texto con label, ícono, pista y error.
