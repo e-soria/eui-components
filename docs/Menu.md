@@ -51,3 +51,4 @@ import { Menu, MenuContent, MenuGroup, MenuGroupLabel, MenuItem, MenuLinkItem, M
 - `Menu` acepta `loop` (sí por defecto): si las flechas pasan del último ítem al primero.
 - `MenuItem` y `MenuLinkItem` aceptan `value` (se genera si no llega), `closeOnClick` (sí por defecto) y `label` (el texto para la búsqueda al teclear, si no es el contenido).
 - `onOpenChange(open, details)`: `details` llega como `{}`.
+- `onOpenChange(open, details)`: `details` siempre es `{}`; Zag no informa del motivo (`details.reason` no existe).

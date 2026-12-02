@@ -32,14 +32,14 @@ Un proyecto Preact necesita:
 - **Preact 11** y Tailwind v4. No usa `preact/compat`, y la CLI nunca le instala `react`, `react-dom` ni `@base-ui/*`.
 - **Paquetes:** los instala la CLI según lo que importe cada componente copiado: `@zag-js/*` (comportamiento accesible), `lucide-preact` (íconos), `class-variance-authority`, `clsx` y `tailwind-merge`. El adaptador de Zag para Preact (`zag/`) se copia con el primer componente que lo usa.
 - **Varias islas en una página** (Astro): `useId` de Preact repite los ids entre raíces distintas. Cada raíz se envuelve en un `IdPrefix` con un prefijo distinto (ver [IdPrefix](docs/IdPrefix.md)). Con una sola raíz no hace falta.
-- **CSP estricta:** el HTML del servidor no lleva atributos `style`. Los popups (Select, Menu, Tooltip, Dialog, Sheet, Command) no se pintan en el servidor, y los estilos que dependen de un valor (posición de un popup, ancho de `Progress`, color de las muestras de `ColorField`) se aplican desde el cliente por CSSOM, que la CSP permite.
+- **CSP estricta:** el HTML del servidor no lleva atributos `style`. Los popups (Select, Menu, Tooltip, Dialog, Sheet, CommandDialog) no se pintan en el servidor, y los estilos que dependen de un valor (posición de un popup, ancho de `Progress`, color de las muestras de `ColorField`) se aplican desde el cliente por CSSOM, que la CSP permite.
 
 ## Estructura
 
 - `registry/shared/`: lo que usan los dos frameworks (`theme.css`, `utils/cn.ts`).
 - `registry/react/` y `registry/preact/`: los componentes de cada framework, con las mismas carpetas y nombres. Un archivo por componente en una carpeta por tipo. Los imports internos son relativos: así la CLI saca sola las dependencias, sin manifiesto.
 - `docs/`: la guía (convenciones, tema) y una nota por componente.
-- `bin/eui.mjs`: la CLI, sin dependencias.
+- `bin/eui.mjs`: la CLI, sin dependencias; su lógica (árbol del registro por framework y dependencias) está en `bin/lib/registry.mjs`.
 
 ## Mejorar EUI
 

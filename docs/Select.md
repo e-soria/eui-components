@@ -42,3 +42,4 @@ El label va aparte, con [FieldLabel](FieldLabel.md) apuntando al `id` del trigge
 - La opción activa se marca con `data-highlighted`: el foco no pasa a la opción (`aria-activedescendant`).
 - El `<select>` nativo oculto para formularios solo se pinta con `name` o `required`.
 - `SelectSeparator` lleva `aria-hidden`: un listbox solo admite opciones y grupos.
+- `onOpenChange` recibe solo `(open)`: sin `eventDetails` de base-ui.
