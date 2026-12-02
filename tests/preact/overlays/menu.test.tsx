@@ -12,7 +12,7 @@ import {
   MenuSeparator,
   MenuTrigger,
 } from '../../../registry/preact/overlays/Menu'
-import { renderSSR } from '../helpers'
+import { clickOutside, renderSSR } from '../helpers'
 
 type DemoProps = {
   open?: boolean
@@ -170,8 +170,7 @@ describe('Menu', () => {
     render(<Demo />)
     await openWithClick()
     const outside = screen.getByRole('button', { name: 'Fuera', hidden: true })
-    fireEvent.pointerDown(outside)
-    fireEvent.click(outside)
+    await clickOutside(() => outside, content)
     await vi.waitFor(() => expect(content()).toBeNull())
   })
 

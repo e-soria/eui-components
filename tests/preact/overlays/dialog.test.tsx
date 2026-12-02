@@ -9,7 +9,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '../../../registry/preact/overlays/Dialog'
-import { renderSSR } from '../helpers'
+import { clickOutside, renderSSR } from '../helpers'
 
 type DemoProps = {
   open?: boolean
@@ -99,8 +99,7 @@ describe('Dialog', () => {
   test('clic fuera cierra (base-ui lo permite) y el foco vuelve al trigger', async () => {
     render(<Demo />)
     await open()
-    fireEvent.pointerDown(overlay()!)
-    fireEvent.click(overlay()!)
+    await clickOutside(overlay, content)
     await vi.waitFor(() => expect(content()).toBeNull())
     await vi.waitFor(() => expect(document.activeElement).toBe(trigger()))
   })
