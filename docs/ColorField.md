@@ -46,3 +46,7 @@ const SERVER_COLORS = [
 | `className` | `string` | — | Clases del contenedor. |
 
 Un valor que no está en `options` cuenta como color propio: con `allowCustom` se pinta en la última muestra.
+
+## Preact
+- El color de cada muestra se pone desde el cliente (CSSOM) y no con `style`, que la CSP estricta bloquea en el HTML del servidor: antes de hidratar, las muestras salen sin color.
+- El selector de color del sistema avisa con `onInput`, así el color se aplica mientras se mueve, igual que en React.

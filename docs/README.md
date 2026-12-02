@@ -4,7 +4,7 @@ type: index
 
 # EUI
 
-Librería de UI propia. Nació en CongreDocs, creció en WPilot y vive en este repo (`registry/react/` y `registry/preact/`, con lo común en `registry/shared/`), con un archivo por componente en una carpeta por tipo (`buttons/`, `inputs/`, `overlays/`, `panels/`, `cards/`, `sidebar/`, `tables/`, `accordion/`, `separator/`, `avatar/`, `badges/`, `toolbars/`, `charts/`…). El comportamiento accesible sale de `@base-ui/react`; la API, las variantes y los estilos son de EUI. No importa nada de la app, así se puede llevar a otro proyecto: los colores salen de las variables de su tema, [`theme.css`](../registry/shared/theme.css) (`--brand`, `--border`, `--popover`…).
+Librería de UI propia. Nació en CongreDocs, creció en WPilot y vive en este repo (`registry/react/` y `registry/preact/`, con lo común en `registry/shared/`), con un archivo por componente en una carpeta por tipo (`buttons/`, `inputs/`, `overlays/`, `panels/`, `cards/`, `sidebar/`, `tables/`, `accordion/`, `separator/`, `avatar/`, `badges/`, `toolbars/`, `charts/`…). Hay una versión para React y otra para Preact, con los mismos componentes, nombres y props. El comportamiento accesible sale de `@base-ui/react` en React y de Zag.js (`@zag-js/*`) en Preact; la API, las variantes y los estilos son de EUI y son los mismos en los dos. No importa nada de la app, así se puede llevar a otro proyecto: los colores salen de las variables de su tema, [`theme.css`](../registry/shared/theme.css) (`--brand`, `--border`, `--popover`…).
 
 ## Convenciones
 
@@ -12,7 +12,7 @@ Las mismas de los componentes actuales de shadcn:
 - **Una sola `cva` por componente** (`<componente>Variants`), solo si tiene variantes. Nada de mapas de clases, contextos ni constantes para repartir un tamaño o un tono.
 - **La raíz lleva `data-slot`** y, si sus piezas cambian según una prop, también `data-size` o `data-variant`; las piezas se ajustan con `group-data-[size=…]/<componente>:*` (ej. `ActionBar`).
 - **Un tono que pintan varias piezas va en una variable CSS**: el tono fija `--badge-tone` o `--chip-tone` y cada pieza la usa (`bg-(--chip-tone)/10`).
-- **Comentarios de una línea** y solo para lo que el código no dice: el porqué de una decisión o una trampa de base-ui. Cada componente exportado lleva una línea que dice qué es.
+- **Comentarios de una línea** y solo para lo que el código no dice: el porqué de una decisión o una trampa de base-ui o de Zag. Cada componente exportado lleva una línea que dice qué es.
 - **Formato del proyecto que la usa:** en WPilot, comillas simples y sin `;` (Prettier). Los comentarios siguen en español, como en CongreDocs, para que los cambios se puedan pasar de un proyecto al otro.
 
 ## Tema
@@ -42,7 +42,7 @@ Las mismas de los componentes actuales de shadcn:
 
 ## Llevarla a otro proyecto
 
-Con la CLI de este repo (ver el [README](../README.md)). Necesita React 19 y Tailwind v4.
+Con la CLI de este repo (ver el [README](../README.md)). Necesita React 19 o Preact 11, y Tailwind v4. Para Preact, `init --framework preact`.
 
 1. `npx github:e-soria/eui-components init` crea `eui.json`, copia `cn.ts` y `theme.css` e instala sus paquetes.
 2. `npx github:e-soria/eui-components add <componentes>` copia cada componente con los archivos de EUI que importa e instala los paquetes de npm que falten.
@@ -50,6 +50,30 @@ Con la CLI de este repo (ver el [README](../README.md)). Necesita React 19 y Tai
 4. Dar a los archivos el formato del proyecto (Prettier) sin cambiar nada más, así las mejoras se pueden pasar de un proyecto a otro.
 
 Los radios (`rounded-md`, `rounded-lg`…) y los tamaños de texto son los de Tailwind o los del proyecto: EUI no los redefine.
+
+## Preact
+
+La versión Preact cambia la base del comportamiento, no la API: cada primitiva de base-ui que usa EUI tiene su equivalente. Zag pone el ARIA, los eventos y el estado; EUI añade los mismos atributos `data-*` de base-ui que leen sus clases (`data-checked`, `data-open`, `data-highlighted`…), así las clases son las de React.
+
+| base-ui | Preact |
+|---|---|
+| `dialog` (Dialog, Sheet y sus composiciones) | `@zag-js/dialog`, con `@zag-js/presence` para la animación de salida |
+| `menu` | `@zag-js/menu` |
+| `select` | `@zag-js/select` |
+| `tooltip` | `@zag-js/tooltip` |
+| `switch` | `@zag-js/switch` |
+| `checkbox` | `@zag-js/checkbox` |
+| `toggle-group` / `toggle` (ChipGroup) | `@zag-js/toggle-group` |
+| `collapsible` | `@zag-js/collapsible` |
+| `progress` | `<div role="progressbar">` nativo con su ARIA |
+| `autocomplete` (Command) | `@zag-js/combobox`, en línea y siempre abierto |
+| `toolbar` (ActionBar) | Implementación propia del patrón toolbar de WAI-ARIA (Zag no lo tiene) |
+| `button`, `input`, `fieldset`, `separator` | Elementos nativos (`<button>`, `<input>`, `<fieldset>`, `<div role="separator">`) |
+| `use-render` / `merge-props` (prop `render`) | `utils/useRender.ts` y `mergeProps` de `@zag-js/core` |
+
+Piezas propias de Preact: `zag/` (el adaptador de Zag: `useMachine`, `normalizeProps`, `Portal`…), `utils/useStableId.ts` ([IdPrefix](IdPrefix.md)) y `utils/dialogRoot.ts` (lo común a Dialog y Sheet).
+
+Para la CSP estricta, el HTML del servidor no lleva atributos `style`: los popups van en un `Portal` que no pinta nada en el servidor y los estilos que dependen de un valor se aplican desde el cliente. Los ejemplos de las notas importan de `lucide-react` y usan el `Link` de Next; en Preact, los íconos salen de `lucide-preact` y el enlace es el del framework. Lo que cambia en cada componente va en la sección «Preact» de su nota.
 
 ## Componentes
 
@@ -63,7 +87,7 @@ Los radios (`rounded-md`, `rounded-lg`…) y los tamaños de texto son los de Ta
 - [AppDialogFooter](AppDialogFooter.md) — pie de `AppDialog` con uno o dos botones.
 - [ConfirmDialog](ConfirmDialog.md) — confirmación de una acción, con texto a escribir en las graves.
 - [FeedbackDialog](FeedbackDialog.md) — resultado de algo que ya terminó, con un solo botón que lo cierra.
-- [Menu](Menu.md) — menú desplegable de acciones, con teclado y foco de base-ui.
+- [Menu](Menu.md) — menú desplegable de acciones, con teclado y foco de base-ui (Zag en Preact).
 - [Command](Command.md) — lista de opciones con buscador y teclado; `CommandDialog` es la paleta de Ctrl/⌘+K.
 - [Tooltip](Tooltip.md) — globo con un texto corto al pasar el mouse o enfocar.
 - [Sheet](Sheet.md) — hoja lateral o inferior; `responsive` sube desde abajo en mobile y entra por la derecha desde `lg`.
@@ -105,5 +129,6 @@ Los radios (`rounded-md`, `rounded-lg`…) y los tamaños de texto son los de Ta
 - [Breadcrumb](Breadcrumb.md) — ruta de la pantalla actual, con los pasos anteriores como enlaces; el de shadcn con la misma API.
 - [TabNav](TabNav.md) — barra de pestañas hechas de enlaces, para pestañas que son páginas o URLs.
 - [Pagination](Pagination.md) — números de página con flechas, hechos de enlaces; el de shadcn con la misma API.
+- [IdPrefix](IdPrefix.md) — solo Preact: prefijo de ids para una página con varias islas.
 
 Piezas internas: `utils/cn.ts` (une clases de Tailwind), `hooks/useIsMobile.ts` (si la pantalla está por debajo de `md`) y `hooks/useCloseOnBack.ts` / `hooks/useDialogRootCloseOnBack.ts` (el botón atrás del dispositivo cierra la hoja abierta).

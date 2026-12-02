@@ -35,3 +35,6 @@ import { TextField } from "@/components/eui/inputs/TextField";
 | `className` | `string` | — | Clases extra del input. |
 
 Acepta además las props de un `<input>` (incluido lo que devuelve `register` de react-hook-form).
+
+## Preact
+Las props del campo pasan al input. Los cambios de texto se escuchan con `onInput`, que corre en cada tecla. `onChange` es el evento `change` nativo del DOM: en Preact solo corre al confirmar el valor (al salir del campo), no en cada tecla como el `onChange` de React.

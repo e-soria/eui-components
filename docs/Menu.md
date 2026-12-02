@@ -46,3 +46,8 @@ import { Menu, MenuContent, MenuGroup, MenuGroupLabel, MenuItem, MenuLinkItem, M
 - `MenuSeparator`: la línea entre dos grupos.
 
 `MenuItem` y `MenuLinkItem` comparten `menuItemVariants`: `variant` `default` o `destructive` (en rojo, para lo que no se deshace). Un ícono de lucide delante del texto va a 16 px y, en `default`, en el gris del texto secundario.
+
+## Preact
+- `Menu` acepta `loop` (sí por defecto): si las flechas pasan del último ítem al primero.
+- `MenuItem` y `MenuLinkItem` aceptan `value` (se genera si no llega), `closeOnClick` (sí por defecto) y `label` (el texto para la búsqueda al teclear, si no es el contenido).
+- `onOpenChange(open, details)`: `details` llega como `{}`.

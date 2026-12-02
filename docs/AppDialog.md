@@ -67,3 +67,6 @@ Variante `plain`:
 | `initialFocus` | — | — | Se pasa al `DialogContent` (los formularios largos usan `false`). |
 | `className` | `string` | — | Clases de la tarjeta. |
 | `children` | `ReactNode` | — | Cuerpo. |
+
+## Preact
+Zag no deja cancelar un cierre, así que el `Dialog` de dentro va siempre controlado (con estado propio cuando solo llega `trigger`) y, mientras `busy`, los pedidos de cierre se ignoran. Para quien lo usa, igual que en React.

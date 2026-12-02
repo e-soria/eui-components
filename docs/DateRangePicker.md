@@ -23,3 +23,6 @@ import { DateRangePicker, type DateRange } from "@/components/eui/inputs/DateRan
 | `fromLabel` | `string` | `"Desde"` | Nombre accesible del primer input. |
 | `toLabel` | `string` | `"Hasta"` | Nombre accesible del segundo. |
 | `className` | `string` | — | Clases del contenedor. |
+
+## Preact
+La API es la misma: `onChange` del componente recibe el rango en cada cambio de cualquiera de las puntas (por dentro, el evento `input` de cada fecha).

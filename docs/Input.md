@@ -17,3 +17,6 @@ import { Input } from "@/components/eui/inputs/Input";
 
 ## Props
 Las de un `<input>`. `className` se une a las clases base.
+
+## Preact
+Es un `<input>` nativo. Los cambios de texto se escuchan con `onInput`, que corre en cada tecla. `onChange` es el evento `change` nativo del DOM: en Preact solo corre al confirmar el valor (al salir del campo), no en cada tecla como el `onChange` de React.

@@ -17,3 +17,6 @@ import { Separator } from "@/components/eui/separator/Separator";
 
 ## Props
 Las del `Separator` de base-ui. `className` se une a las clases base.
+
+## Preact
+Es un `<div role="separator">` nativo con `aria-orientation` y `data-orientation`, lo mismo que pinta el de base-ui. Acepta `orientation` y las props de un `<div>`.

@@ -22,3 +22,8 @@ Para un botón de solo ícono se usa la prop `tooltip` de [IconButton](IconButto
 
 ## Props
 `TooltipContent`: `side` (`top` por defecto), `sideOffset`, `align`, `alignOffset` y `className`. La demora la comparte el `Tooltip.Provider` de base-ui que monte la app, si lo hay.
+
+## Preact
+- La demora va en la raíz: `delay` (al abrir con el mouse, 600 ms por defecto, como base-ui) y `closeDelay` (0 ms). No hay `Tooltip.Provider`: el paso inmediato entre tooltips seguidos lo hace Zag solo.
+- Con el foco solo se abre si llega por teclado.
+- `onOpenChange(open, details)`: `details` llega como `{}`.

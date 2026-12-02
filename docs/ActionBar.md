@@ -51,3 +51,8 @@ Si la app tiene una barra lateral fija, define `--action-bar-inset-left` con su 
 - `className`: ajustes puntuales; se une a las clases del tono.
 - `onClick` y `disabled`: la acción es un botón. Deshabilitada no es enfocable, salvo con `focusableWhenDisabled`: para una acción que se desactiva mientras trabaja (un «Comprobando…») y no debe soltar el foco de quien la pulsó con el teclado.
 - `render`: la acción es un enlace que dibuja ese elemento (ej. `<Link href="…" />`), así cada proyecto usa el enlace de su framework. Excluye a `onClick`.
+
+## Preact
+- El patrón toolbar de WAI-ARIA va hecho a mano (Zag no lo tiene): un solo tope de tabulación, flechas izquierda / derecha en bucle, y Home / End al primero y al último.
+- El foco móvil (`tabIndex`) se reparte en el cliente: antes de hidratar, todas las acciones son tabulables.
+- Una acción `disabled` con `focusableWhenDisabled` lleva `aria-disabled` y sigue en el recorrido de las flechas.

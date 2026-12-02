@@ -26,3 +26,8 @@ import { Progress } from "@/components/eui/feedback/Progress";
 | `className` | `string` | — | Clases de la pista (ancho, margen). |
 
 Lleva `aria-label` cuando no hay un texto visible que diga qué mide. Con «reducir movimiento» el indicador salta sin transición.
+
+## Preact
+- Es un `<div role="progressbar">` nativo con `aria-valuenow`, `aria-valuemin`, `aria-valuemax` y `aria-valuetext` (el porcentaje); acepta `min` y `max` (0 y 100).
+- El ancho del indicador se pone desde el cliente (CSSOM): un `style` en el HTML del servidor lo bloquea la CSP estricta. Antes de hidratar, la barra sale vacía.
+- `value={null}`: indeterminada, sin `aria-valuenow` y con `data-indeterminate`.
