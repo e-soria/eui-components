@@ -30,6 +30,8 @@ const handlePopState = (event: PopStateEvent) => {
     typeof state === 'object' && state !== null && 'closeOnBackEntry' in state
       ? state.closeOnBackEntry
       : null
+  // Una entrada que ya no está registrada (ej. al avanzar con "adelante") no es la raíz: se ignora.
+  if (landedEntryId !== null && !historyEntries.some((entry) => entry.id === landedEntryId)) return
   const landedIndex = historyEntries.findIndex((entry) => entry.id === landedEntryId)
   const leftEntries = historyEntries.slice(landedIndex + 1)
   historyEntries = historyEntries.slice(0, landedIndex + 1)
@@ -57,6 +59,7 @@ const handlePopState = (event: PopStateEvent) => {
 }
 
 // `useId` de Preact se repite entre raíces distintas (islas): un contador global da ids únicos.
+// Cada apertura estrena id: la entrada de una apertura anterior sigue en el historial y no debe confundirse con la nueva.
 let nextEntryId = 0
 
 const ensurePopStateListener = () => {
@@ -72,9 +75,7 @@ const deactivateEntry = (entryId: string) => {
 
 /** El botón atrás cierra la hoja o el diálogo abierto; cerrar desde la UI nunca toca el historial, así no choca con navegaciones. */
 export const useCloseOnBack = (isOpen: boolean, onClose: () => void) => {
-  const entryIdRef = useRef<string | null>(null)
-  entryIdRef.current ??= `close-on-back-${(nextEntryId += 1)}`
-  const entryId = entryIdRef.current
+  const entryIdRef = useRef('')
   const onCloseRef = useRef(onClose)
   const isRegisteredRef = useRef(false)
   // Si el cierre se rechazó (sigue abierto), el efecto vuelve a registrar la entrada.
@@ -88,6 +89,8 @@ export const useCloseOnBack = (isOpen: boolean, onClose: () => void) => {
     if (isOpen && !isRegisteredRef.current) {
       ensurePopStateListener()
       isRegisteredRef.current = true
+      const entryId = `close-on-back-${(nextEntryId += 1)}`
+      entryIdRef.current = entryId
       historyEntries.push({
         id: entryId,
         onBack: () => {
@@ -103,17 +106,17 @@ export const useCloseOnBack = (isOpen: boolean, onClose: () => void) => {
 
     if (!isOpen && isRegisteredRef.current) {
       isRegisteredRef.current = false
-      deactivateEntry(entryId)
+      deactivateEntry(entryIdRef.current)
     }
-  }, [isOpen, entryId, handledBackCount])
+  }, [isOpen, handledBackCount])
 
   // Desmontado abierto (ej. al navegar): la entrada queda inactiva.
   useEffect(
     () => () => {
       if (!isRegisteredRef.current) return
       isRegisteredRef.current = false
-      deactivateEntry(entryId)
+      deactivateEntry(entryIdRef.current)
     },
-    [entryId],
+    [],
   )
 }

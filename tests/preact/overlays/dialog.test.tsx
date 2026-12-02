@@ -104,6 +104,16 @@ describe('Dialog', () => {
     await vi.waitFor(() => expect(document.activeElement).toBe(trigger()))
   })
 
+  test('clic fuera con un solo intento: tras esperar a que el listener se adjunte, cierra', async () => {
+    render(<Demo />)
+    await open()
+    // Zag adjunta el listener de fuera un frame y un setTimeout(0) después de abrir.
+    await new Promise<void>((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)))
+    fireEvent.pointerDown(overlay()!)
+    fireEvent.click(overlay()!)
+    await vi.waitFor(() => expect(content()).toBeNull())
+  })
+
   test('el foco queda atrapado: Tab desde el último vuelve al primero', async () => {
     render(<Demo />)
     await open()

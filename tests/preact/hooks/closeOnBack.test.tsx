@@ -1,6 +1,6 @@
 import { act, render } from '@testing-library/preact'
 import { useState } from 'preact/hooks'
-import { describe, expect, test, vi } from 'vitest'
+import { beforeEach, describe, expect, test, vi } from 'vitest'
 import { useCloseOnBack } from '../../../registry/preact/hooks/useCloseOnBack'
 import { useDialogRootCloseOnBack } from '../../../registry/preact/hooks/useDialogRootCloseOnBack'
 
@@ -17,6 +17,11 @@ async function back() {
 }
 
 let setters: Record<string, (open: boolean) => void> = {}
+
+// El historial de jsdom es compartido: cada test arranca sobre una entrada limpia (la "raíz"), sin el estado de los anteriores.
+beforeEach(() => {
+  window.history.pushState(null, '')
+})
 
 function Closable({ name, onClose, initial = true }: { name: string; onClose: () => void; initial?: boolean }) {
   const [open, setOpen] = useState(initial)
@@ -87,6 +92,38 @@ describe('useCloseOnBack', () => {
     expect(go).toHaveBeenCalledWith(-1)
     await vi.waitFor(() => expect(order).toEqual(['base']))
     go.mockRestore()
+  })
+
+  test('abrir, cerrar, abrir, cerrar y atrás: no llama al cierre de lo ya cerrado', async () => {
+    const onClose = vi.fn()
+    render(<Closable name="e" onClose={onClose} initial={false} />)
+    act(() => setters.e!(true))
+    act(() => setters.e!(false))
+    act(() => setters.e!(true))
+    act(() => setters.e!(false))
+    await back()
+    expect(onClose).not.toHaveBeenCalled()
+  })
+
+  test('abrir, cerrar, abrir y atrás: llama al cierre una sola vez', async () => {
+    const onClose = vi.fn()
+    const { getByText } = render(<Closable name="f" onClose={onClose} initial={false} />)
+    act(() => setters.f!(true))
+    act(() => setters.f!(false))
+    act(() => setters.f!(true))
+    await back()
+    expect(onClose).toHaveBeenCalledTimes(1)
+    expect(getByText('f cerrado')).toBeTruthy()
+  })
+
+  test('un popstate sobre una entrada desconocida (adelante) no cierra nada', async () => {
+    const onClose = vi.fn()
+    render(<Closable name="g" onClose={onClose} />)
+    window.dispatchEvent(
+      new PopStateEvent('popstate', { state: { closeOnBackEntry: 'close-on-back-desconocida' } }),
+    )
+    await act(async () => {})
+    expect(onClose).not.toHaveBeenCalled()
   })
 
   test('desmontar abierto deja la entrada inactiva', async () => {
