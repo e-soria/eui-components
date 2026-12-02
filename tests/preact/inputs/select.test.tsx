@@ -167,8 +167,9 @@ describe('Select', () => {
     )
     await open()
     const outside = screen.getByText('fuera')
+    // Zag adjunta el listener de fuera un frame y un setTimeout(0) después de abrir.
+    await new Promise<void>((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)))
     fireEvent.pointerDown(outside)
-    fireEvent.pointerUp(outside)
     fireEvent.click(outside)
     await vi.waitFor(() => expect(isOpen()).toBe(false))
   })
