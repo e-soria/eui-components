@@ -61,7 +61,12 @@ const readImportSpecifiers = (sourceCode) =>
 /** Resuelve un import relativo a su archivo real dentro de la librería, probando las extensiones. */
 const resolveRelativeImport = (fromLibraryPath, specifier, libraryFiles) => {
   const basePath = join(dirname(fromLibraryPath), specifier).replaceAll('\\', '/')
-  const candidates = [basePath, ...SOURCE_EXTENSIONS.map((extension) => basePath + extension)]
+  // También «carpeta/index.ts»: un import de carpeta («../zag») apunta a su index.
+  const candidates = [
+    basePath,
+    ...SOURCE_EXTENSIONS.map((extension) => basePath + extension),
+    ...SOURCE_EXTENSIONS.map((extension) => `${basePath}/index${extension}`),
+  ]
   return candidates.find((candidate) => libraryFiles.includes(candidate))
 }
 

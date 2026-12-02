@@ -80,3 +80,16 @@ test('un framework no puede repetir una ruta de shared', () => {
   writeFileSync(join(root, 'preact/utils/cn.ts'), '')
   assert.throws(() => createRegistry(root, 'preact'), /Ruta duplicada en shared\/ y preact\/: utils\/cn\.ts/)
 })
+
+test('un import de carpeta resuelve a su index', () => {
+  const root = fakeRegistry()
+  mkdirSync(join(root, 'preact/zag'), { recursive: true })
+  mkdirSync(join(root, 'preact/inputs'), { recursive: true })
+  writeFileSync(join(root, 'preact/zag/index.ts'), "export * from './machine'\nimport '@zag-js/core'")
+  writeFileSync(join(root, 'preact/zag/machine.ts'), '')
+  writeFileSync(join(root, 'preact/inputs/Select.tsx'), "import { useMachine } from '../zag'")
+  const reg = createRegistry(root, 'preact')
+  const { filesToCopy, externalPackages } = collectDependencies(['inputs/Select.tsx'], reg, () => assert.fail('aviso inesperado'))
+  assert.deepEqual([...filesToCopy].sort(), ['inputs/Select.tsx', 'zag/index.ts', 'zag/machine.ts'])
+  assert.ok(externalPackages.has('@zag-js/core'))
+})
