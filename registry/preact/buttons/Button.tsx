@@ -16,6 +16,9 @@ export const buttonVariants = cva(
           'border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground',
         secondary:
           'relative overflow-hidden border-border bg-subtle text-subtle-foreground shadow-sm hover:bg-subtle/80 hover:shadow-md [a]:hover:bg-subtle/80',
+        // Alto contraste: invierte fondo y texto del tema (el `default` clásico de shadcn).
+        contrast:
+          'bg-foreground text-background hover:bg-foreground/85 aria-expanded:bg-foreground/85',
         ghost:
           'hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground',
         destructive:

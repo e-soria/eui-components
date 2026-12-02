@@ -9,7 +9,10 @@ import { FieldFooter } from './FieldFooter'
 import { FieldLabel } from './FieldLabel'
 import { useStableId } from '../utils/useStableId'
 
-/** El tono fija `--segmented-tone`; `primary` y `amber` rellenan la opción elegida y `lime` la tiñe. */
+/**
+ * El tono fija `--segmented-tone`; `primary` y `amber` rellenan la opción elegida, `lime` la tiñe
+ * y `neutral` la levanta sobre la superficie con borde y sombra, sin color de marca.
+ */
 const segmentedControlVariants = cva('segmented-control group/segmented flex flex-col gap-3', {
   variants: {
     tone: {
@@ -18,6 +21,7 @@ const segmentedControlVariants = cva('segmented-control group/segmented flex fle
       amber:
         '[--segmented-tone-foreground:var(--background)] [--segmented-tone:var(--amber-color)]',
       lime: '[--segmented-tone-foreground:var(--lime-color)] [--segmented-tone:var(--lime-color)]',
+      neutral: '[--segmented-tone-foreground:var(--foreground)] [--segmented-tone:var(--card)]',
     },
     // `sm`: opciones del ancho de su texto, para filas con el control a la derecha; en un teléfono
     // llena el ancho con columnas iguales, porque no hay derecha y el texto no cabe con su relleno.
@@ -131,6 +135,7 @@ export const SegmentedControl = <TValue extends string>({
               'not-first:before:absolute not-first:before:inset-y-[7px] not-first:before:-left-px not-first:before:w-px not-first:before:bg-input aria-checked:before:hidden [[aria-checked=true]+&]:before:hidden',
               'aria-checked:bg-(--segmented-tone) aria-checked:text-(--segmented-tone-foreground) aria-checked:shadow-sm aria-checked:hover:bg-(--segmented-tone)/90 aria-checked:hover:text-(--segmented-tone-foreground)',
               // El hover repite el tinte para anular el /90 del relleno genérico.
+              'group-data-[tone=neutral]/segmented:aria-checked:shadow-[inset_0_0_0_1px_var(--border),0_1px_2px_0_rgb(0_0_0/0.08)] group-data-[tone=neutral]/segmented:aria-checked:hover:bg-(--segmented-tone)',
               'group-data-[tone=lime]/segmented:aria-checked:bg-(--segmented-tone)/16 group-data-[tone=lime]/segmented:aria-checked:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--segmented-tone)_45%,transparent)] group-data-[tone=lime]/segmented:aria-checked:hover:bg-(--segmented-tone)/16',
             )}
           >

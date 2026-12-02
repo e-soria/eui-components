@@ -2,12 +2,27 @@ import { createContext, type ComponentProps } from 'preact'
 import { useContext } from 'preact/hooks'
 
 import * as tabs from '@zag-js/tabs'
+import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '../utils/cn'
 import { useStableId } from '../utils/useStableId'
 import { mergeProps, normalizeProps, useMachine, type PropTypes } from '../zag'
 
 type TabsApi = tabs.Api<PropTypes>
+
+// `default`: pastilla sobre fondo atenuado; `line`: fila transparente y la elegida subrayada (el `line` de shadcn).
+export const tabsListVariants = cva(
+  'group/tabs-list inline-flex w-fit items-center justify-center text-muted-foreground group-data-[orientation=vertical]/tabs:h-fit group-data-[orientation=vertical]/tabs:flex-col',
+  {
+    variants: {
+      variant: {
+        default: 'rounded-lg bg-muted p-[3px]',
+        line: 'gap-1 rounded-none bg-transparent p-0',
+      },
+    },
+    defaultVariants: { variant: 'default' },
+  },
+)
 
 const TabsContext = createContext<TabsApi | null>(null)
 
@@ -60,14 +75,17 @@ export const Tabs = ({
 }
 
 /** Fila (o columna) de pestañas; las flechas, Inicio y Fin mueven el foco y eligen. */
-export const TabsList = ({ className, class: classProp, ...props }: ComponentProps<'div'>) => {
+type TabsListProps = ComponentProps<'div'> & VariantProps<typeof tabsListVariants>
+
+export const TabsList = ({ className, class: classProp, variant = 'default', ...props }: TabsListProps) => {
   const api = useTabs('TabsList')
   return (
     <div
       {...mergeProps<Record<string, any>>(api.getListProps(), props, {
         'data-slot': 'tabs-list',
+        'data-variant': variant,
         className: cn(
-          'inline-flex w-fit items-center justify-center rounded-lg bg-muted p-[3px] text-muted-foreground group-data-[orientation=vertical]/tabs:h-fit group-data-[orientation=vertical]/tabs:flex-col',
+          tabsListVariants({ variant }),
           className,
           classProp,
         ),
@@ -86,7 +104,7 @@ export const TabsTab = ({ className, class: classProp, value, disabled, ...props
       {...mergeProps<Record<string, any>>(api.getTriggerProps({ value, disabled: Boolean(disabled) }), props, {
         'data-slot': 'tabs-tab',
         className: cn(
-          "inline-flex h-8 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-transparent px-3 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-selected:bg-background aria-selected:text-foreground aria-selected:shadow-sm group-data-[orientation=vertical]/tabs:w-full group-data-[orientation=vertical]/tabs:justify-start [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+          "inline-flex h-8 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-transparent px-3 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 relative aria-selected:bg-background aria-selected:text-foreground aria-selected:shadow-sm group-data-[variant=line]/tabs-list:rounded-none group-data-[variant=line]/tabs-list:aria-selected:bg-transparent group-data-[variant=line]/tabs-list:aria-selected:shadow-none after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-[orientation=horizontal]/tabs:after:inset-x-0 group-data-[orientation=horizontal]/tabs:after:bottom-[-5px] group-data-[orientation=horizontal]/tabs:after:h-0.5 group-data-[orientation=vertical]/tabs:after:inset-y-0 group-data-[orientation=vertical]/tabs:after:-right-1 group-data-[orientation=vertical]/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:aria-selected:after:opacity-100 group-data-[orientation=vertical]/tabs:w-full group-data-[orientation=vertical]/tabs:justify-start [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
           className,
           classProp,
         ),
