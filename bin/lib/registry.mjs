@@ -26,7 +26,11 @@ export function createRegistry(registryRoot, framework) {
   const sources = new Map()
   for (const folder of ['shared', framework]) {
     const folderRoot = join(registryRoot, folder)
-    for (const libraryPath of listFiles(folderRoot)) sources.set(libraryPath, join(folderRoot, libraryPath))
+    for (const libraryPath of listFiles(folderRoot)) {
+      // Lo compartido es igual para todos: un framework no puede tener su propia copia.
+      if (sources.has(libraryPath)) throw new Error(`Ruta duplicada en shared/ y ${framework}/: ${libraryPath}`)
+      sources.set(libraryPath, join(folderRoot, libraryPath))
+    }
   }
   return {
     framework,

@@ -4,7 +4,7 @@ type: index
 
 # EUI
 
-Librería de UI propia. Nació en CongreDocs, creció en WPilot y vive en este repo (`registry/eui/`), con un archivo por componente en una carpeta por tipo (`buttons/`, `inputs/`, `overlays/`, `panels/`, `cards/`, `sidebar/`, `tables/`, `accordion/`, `separator/`, `avatar/`, `badges/`, `toolbars/`, `charts/`…). El comportamiento accesible sale de `@base-ui/react`; la API, las variantes y los estilos son de EUI. No importa nada de la app, así se puede llevar a otro proyecto: los colores salen de las variables de su tema, [`theme.css`](../registry/eui/theme.css) (`--brand`, `--border`, `--popover`…).
+Librería de UI propia. Nació en CongreDocs, creció en WPilot y vive en este repo (`registry/react/` y `registry/preact/`, con lo común en `registry/shared/`), con un archivo por componente en una carpeta por tipo (`buttons/`, `inputs/`, `overlays/`, `panels/`, `cards/`, `sidebar/`, `tables/`, `accordion/`, `separator/`, `avatar/`, `badges/`, `toolbars/`, `charts/`…). El comportamiento accesible sale de `@base-ui/react`; la API, las variantes y los estilos son de EUI. No importa nada de la app, así se puede llevar a otro proyecto: los colores salen de las variables de su tema, [`theme.css`](../registry/shared/theme.css) (`--brand`, `--border`, `--popover`…).
 
 ## Convenciones
 

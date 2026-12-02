@@ -64,3 +64,11 @@ test('preact: list solo muestra lo compartido y add de un componente de react fa
   assert.equal(r.status, 1)
   assert.match(r.stderr, /No existe el componente «button» en EUI para preact/)
 })
+
+test('--framework sin valor falla', () => {
+  const dir = proyecto()
+  const r = eui(dir, 'init', '--framework')
+  assert.equal(r.status, 1)
+  assert.match(r.stderr, /--framework requiere un valor/)
+  assert.equal(existsSync(join(dir, 'eui.json')), false)
+})

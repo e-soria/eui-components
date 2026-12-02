@@ -167,24 +167,27 @@ const parseArguments = (rawArguments) => {
     const argument = rawArguments[argumentIndex]
     if (argument === '--overwrite') options.overwrite = true
     else if (argument === '--all') options.all = true
-    else if (argument === '--path') options.path = rawArguments[++argumentIndex]
-    else if (argument === '--framework') options.framework = rawArguments[++argumentIndex]
+    else if (argument === '--path' || argument === '--framework') {
+      const value = rawArguments[++argumentIndex]
+      if (!value || value.startsWith('--')) throw new Error(`${argument} requiere un valor.`)
+      options[argument.slice(2)] = value
+    }
     else names.push(argument)
   }
   return { names, options }
 }
 
 const [command, ...commandArguments] = process.argv.slice(2)
-const { names, options } = parseArguments(commandArguments)
 const commands = {
-  init: () => runInit(options),
-  add: () => runAdd(names, options),
+  init: (names, options) => runInit(options),
+  add: (names, options) => runAdd(names, options),
   list: runList,
-  diff: () => runDiff(names),
+  diff: (names) => runDiff(names),
 }
 
 try {
-  ;(commands[command] ?? (() => console.log(HELP_TEXT)))()
+  const { names, options } = parseArguments(commandArguments)
+  ;(commands[command] ?? (() => console.log(HELP_TEXT)))(names, options)
 } catch (error) {
   console.error(`Error: ${error.message}`)
   process.exit(1)

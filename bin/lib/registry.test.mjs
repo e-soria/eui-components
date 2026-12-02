@@ -67,3 +67,10 @@ test('parseConfig: sin framework es react', () => {
   assert.throws(() => parseConfig('{no'), /eui.json no es un JSON válido/)
   assert.throws(() => parseConfig('{"framework":"vue"}'), /Framework «vue» no soportado/)
 })
+
+test('un framework no puede repetir una ruta de shared', () => {
+  const root = fakeRegistry()
+  mkdirSync(join(root, 'preact/utils'), { recursive: true })
+  writeFileSync(join(root, 'preact/utils/cn.ts'), '')
+  assert.throws(() => createRegistry(root, 'preact'), /Ruta duplicada en shared\/ y preact\/: utils\/cn\.ts/)
+})
