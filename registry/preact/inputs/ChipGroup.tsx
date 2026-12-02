@@ -17,6 +17,8 @@ type ChipGroupProps = {
   onValueChange: (value: string) => void
   children: ComponentChildren
   className?: string
+
+  class?: string
 }
 
 /** Fila de chips excluyentes para filtrar una lista; tocar el elegido no lo desmarca. */
@@ -26,6 +28,7 @@ export const ChipGroup = ({
   onValueChange,
   children,
   className,
+  class: classProp,
 }: ChipGroupProps) => {
   // Zag en modo múltiple: da role="group" y aria-pressed, como el ToggleGroup de base-ui
   // (en modo simple Zag pinta radiogroup/radio). La exclusión la hace este callback.
@@ -48,7 +51,7 @@ export const ChipGroup = ({
         {...mergeProps<Record<string, any>>(rootProps, {
           'data-slot': 'chip-group',
           'aria-label': ariaLabel,
-          className: cn('chip-group flex gap-2 overflow-x-auto p-0.5 [scrollbar-width:none]', 'outline-none', className),
+          className: cn('chip-group flex gap-2 overflow-x-auto p-0.5 [scrollbar-width:none]', 'outline-none', className, classProp),
         })}
       >
         {children}

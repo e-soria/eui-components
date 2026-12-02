@@ -4,6 +4,7 @@ import { cn } from '../utils/cn'
 
 type FieldsetProps = Omit<ComponentProps<'fieldset'>, 'children' | 'className'> & {
   className?: string
+  class?: string
   legend: ComponentChildren
   legendClassName?: string
   children: ComponentChildren
@@ -14,12 +15,13 @@ export const Fieldset = ({
   legend,
   legendClassName,
   className,
+  class: classProp,
   children,
   ...props
 }: FieldsetProps) => (
   <fieldset
     data-slot="fieldset"
-    className={cn('fieldset m-0 flex min-w-0 flex-col gap-3 border-0 p-0', className)}
+    className={cn('fieldset m-0 flex min-w-0 flex-col gap-3 border-0 p-0', className, classProp)}
     {...props}
   >
     <legend

@@ -43,6 +43,8 @@ type SegmentedControlProps<TValue extends string> = {
   onChange: (value: TValue) => void
   error?: string
   className?: string
+
+  class?: string
 } & VariantProps<typeof segmentedControlVariants>
 
 /** Fila de 2 a 4 opciones excluyentes con el teclado de un grupo de radios nativo. */
@@ -58,6 +60,7 @@ export const SegmentedControl = <TValue extends string>({
   tone = 'primary',
   size = 'default',
   className,
+  class: classProp,
 }: SegmentedControlProps<TValue>) => {
   const labelId = useStableId()
   const errorId = useStableId()
@@ -94,7 +97,7 @@ export const SegmentedControl = <TValue extends string>({
       data-slot="segmented-control"
       data-tone={tone}
       data-size={size}
-      className={cn(segmentedControlVariants({ tone, size }), className)}
+      className={cn(segmentedControlVariants({ tone, size }), className, classProp)}
     >
       {label ? (
         <FieldLabel id={labelId} required={required} hideRequiredHint={hideRequiredHint}>

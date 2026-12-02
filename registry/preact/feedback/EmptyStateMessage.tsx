@@ -11,6 +11,7 @@ type EmptyStateMessageProps = {
   /** Va bajo el texto tal cual; para botones, `EmptyStateActions`. */
   children?: ComponentChildren
   className?: string
+  class?: string
 }
 
 /** Estado vacío dentro de una sección, lista u hoja; el título es un `<p>` para no alterar la jerarquía. */
@@ -20,12 +21,14 @@ export const EmptyStateMessage = ({
   description,
   children,
   className,
+  class: classProp,
 }: EmptyStateMessageProps) => (
   <div
     data-slot="empty-state-message"
     className={cn(
       'flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-border/70 bg-muted/20 px-6 py-10 text-center',
       className,
+      classProp,
     )}
   >
     <span

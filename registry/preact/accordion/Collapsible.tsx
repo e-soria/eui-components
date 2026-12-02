@@ -29,7 +29,7 @@ type CollapsibleProps = Omit<ComponentProps<'div'>, 'onChange'> & {
 }
 
 /** Bloque plegable; un hijo reacciona al estado con `group-data-open/collapsible:*`. */
-export const Collapsible = ({ className, open, defaultOpen, onOpenChange, disabled, children, ...props }: CollapsibleProps) => {
+export const Collapsible = ({ className, class: classProp, open, defaultOpen, onOpenChange, disabled, children, ...props }: CollapsibleProps) => {
   const service = useMachine(collapsible.machine, {
     id: useStableId(),
     open,
@@ -45,7 +45,7 @@ export const Collapsible = ({ className, open, defaultOpen, onOpenChange, disabl
           ...openAttrs(api.open),
           'data-disabled': api.disabled ? '' : undefined,
           'data-slot': 'collapsible',
-          className: cn('group/collapsible', className),
+          className: cn('group/collapsible', className, classProp),
         })}
       >
         {children}
@@ -75,7 +75,7 @@ export const CollapsibleTrigger = ({ render, ...props }: CollapsibleTriggerProps
 type Phase = 'starting' | 'ending' | null
 
 // Anima el alto con `grid-template-rows` de `0fr` a `1fr`, sin medir el contenido.
-export const CollapsiblePanel = ({ className, ...props }: ComponentProps<'div'>) => {
+export const CollapsiblePanel = ({ className, class: classProp, ...props }: ComponentProps<'div'>) => {
   const api = useCollapsible('CollapsiblePanel')
   const ref = useRef<HTMLDivElement>(null)
   // Zag solo espera animaciones (`animationend`) y oculta el panel en el frame siguiente, lo que corta la
@@ -130,6 +130,7 @@ export const CollapsiblePanel = ({ className, ...props }: ComponentProps<'div'>)
         className: cn(
           'grid grid-rows-[0fr] overflow-hidden transition-[grid-template-rows] duration-300 ease-out data-open:grid-rows-[1fr] data-starting-style:grid-rows-[0fr] data-ending-style:grid-rows-[0fr]',
           className,
+          classProp,
         ),
       })}
     />

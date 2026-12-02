@@ -227,6 +227,7 @@ export type ChartContainerProps = Omit<ComponentProps<'div'>, 'children'> & {
 export function ChartContainer({
   id,
   className,
+  class: classProp,
   config,
   type,
   data,
@@ -333,10 +334,10 @@ export function ChartContainer({
         ref={containerRef}
         data-slot="chart"
         data-chart={chartId}
-        className={cn('flex aspect-video flex-col justify-center text-xs', className)}
+        className={cn('flex aspect-video flex-col justify-center text-xs', className, classProp)}
         {...props}
       >
-        <div className="relative min-h-0 w-full flex-1">
+        <div className="relative h-full min-h-0 w-full flex-1">
           <canvas ref={canvasRef} width={initialDimension.width} height={initialDimension.height} />
           <div ref={tooltipRef} hidden className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-[calc(100%+0.5rem)]" />
         </div>
@@ -396,6 +397,7 @@ export function ChartTooltipContent({
   active,
   payload,
   className,
+  class: classProp,
   indicator = 'dot',
   hideLabel = false,
   hideIndicator = false,
@@ -442,6 +444,7 @@ export function ChartTooltipContent({
       className={cn(
         'grid min-w-[8rem] items-start gap-1.5 rounded-lg border border-border/50 bg-popover text-popover-foreground px-2.5 py-1.5 text-xs shadow-xl',
         className,
+        classProp,
       )}
     >
       {!nestLabel ? tooltipLabel : null}
@@ -527,6 +530,7 @@ export type ChartLegendContentProps = Omit<ComponentProps<'div'>, 'color'> & {
 export function ChartLegendContent({
   config: configProp,
   className,
+  class: classProp,
   hideIcon = false,
   payload,
   verticalAlign = 'bottom',
@@ -541,7 +545,7 @@ export function ChartLegendContent({
   return (
     <div
       data-slot="chart-legend"
-      className={cn('flex items-center justify-center gap-4', verticalAlign === 'top' ? 'pb-3' : 'pt-3', className)}
+      className={cn('flex items-center justify-center gap-4', verticalAlign === 'top' ? 'pb-3' : 'pt-3', className, classProp)}
     >
       {payload.map((item, index) => {
         const key = `${nameKey ?? item.key ?? 'value'}`

@@ -24,10 +24,11 @@ type ProgressProps = Omit<ComponentProps<'div'>, 'className' | 'value'> &
     max?: number
     /** Clases de la pista: ancho máximo o margen del sitio donde va. */
     className?: string
+    class?: string
   }
 
 /** Barra de progreso de 0 a 100 (`value`); el de shadcn sobre el de base-ui. */
-export const Progress = ({ className, size = 'md', value, min = 0, max = 100, ...props }: ProgressProps) => {
+export const Progress = ({ className, class: classProp, size = 'md', value, min = 0, max = 100, ...props }: ProgressProps) => {
   const indicatorRef = useRef<HTMLDivElement>(null)
   const indeterminate = value == null
   // Con un rango vacío o invertido (max <= min) no hay fracción que calcular: 0 %.
@@ -57,7 +58,7 @@ export const Progress = ({ className, size = 'md', value, min = 0, max = 100, ..
       data-size={size}
       className="w-full"
     >
-      <div data-slot="progress-track" className={cn(progressVariants({ size }), className)}>
+      <div data-slot="progress-track" className={cn(progressVariants({ size }), className, classProp)}>
         {/* base-ui pone el ancho del indicador según `value`; aquí solo el color y la transición. */}
         <div
           ref={indicatorRef}

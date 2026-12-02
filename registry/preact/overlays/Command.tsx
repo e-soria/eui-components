@@ -129,7 +129,7 @@ export const Command = <Item,>({
 }
 
 /** El campo que filtra la lista, con su lupa. */
-export const CommandInput = ({ className, onKeyDown, ...props }: ComponentProps<'input'>) => {
+export const CommandInput = ({ className, class: classProp, onKeyDown, ...props }: ComponentProps<'input'>) => {
   const { api } = useCommand('CommandInput')
   const { defaultValue: _defaultValue, ...inputProps } = api.getInputProps() as Record<string, any>
   return (
@@ -154,6 +154,7 @@ export const CommandInput = ({ className, onKeyDown, ...props }: ComponentProps<
             className: cn(
               'h-12 w-full min-w-0 bg-transparent text-base outline-none placeholder:text-muted-foreground md:text-sm',
               className,
+              classProp,
             ),
           })}
       />
@@ -167,7 +168,7 @@ type CommandListProps = Omit<ComponentProps<'div'>, 'children'> & {
 }
 
 /** La lista de opciones, con scroll propio. Como hijo, una función que dibuja cada opción. */
-export const CommandList = ({ className, children, ...props }: CommandListProps) => {
+export const CommandList = ({ className, class: classProp, children, ...props }: CommandListProps) => {
   const { api, filtered } = useCommand('CommandList')
   const { hidden: _hidden, 'aria-labelledby': labelledby, ...contentProps } = api.getContentProps() as Record<
     string,
@@ -179,7 +180,7 @@ export const CommandList = ({ className, children, ...props }: CommandListProps)
         // El nombre de la lista es el del buscador (Zag apunta a una parte label que aquí no existe).
         'aria-labelledby': labelledby,
         'data-slot': 'command-list',
-        className: cn('max-h-80 scroll-py-1 overflow-y-auto p-1 empty:p-0', className),
+        className: cn('max-h-80 scroll-py-1 overflow-y-auto p-1 empty:p-0', className, classProp),
       })}
     >
       {typeof children === 'function'
@@ -190,7 +191,7 @@ export const CommandList = ({ className, children, ...props }: CommandListProps)
 }
 
 /** Lo que se ve cuando nada coincide con lo escrito. */
-export const CommandEmpty = ({ className, children, ...props }: ComponentProps<'div'>) => {
+export const CommandEmpty = ({ className, class: classProp, children, ...props }: ComponentProps<'div'>) => {
   const { filtered } = useCommand('CommandEmpty')
   return (
     // Siempre pintado (como base-ui) para que el lector de pantalla anuncie el cambio; vacío si hay opciones.
@@ -198,7 +199,7 @@ export const CommandEmpty = ({ className, children, ...props }: ComponentProps<'
       role="status"
       aria-live="polite"
       data-slot="command-empty"
-      className={cn('px-3 py-6 text-center text-sm text-muted-foreground empty:p-0', className)}
+      className={cn('px-3 py-6 text-center text-sm text-muted-foreground empty:p-0', className, classProp)}
       {...props}
     >
       {filtered.length === 0 ? children : null}
@@ -214,7 +215,7 @@ type CommandItemProps = ComponentProps<'div'> & {
 }
 
 /** Una opción; `onClick` corre al tocarla y al pulsar Enter con ella resaltada. */
-export const CommandItem = ({ className, value, disabled, onClick, ...props }: CommandItemProps) => {
+export const CommandItem = ({ className, class: classProp, value, disabled, onClick, ...props }: CommandItemProps) => {
   const { api, keyOf } = useCommand('CommandItem')
   const key = keyOf(value)
   if (key === undefined) throw new Error('El value de CommandItem es una de las opciones de `items`')
@@ -229,6 +230,7 @@ export const CommandItem = ({ className, value, disabled, onClick, ...props }: C
         className: cn(
           "relative flex min-h-11 cursor-pointer items-center gap-2.5 rounded-md px-3 py-2 text-left text-base outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-highlight data-highlighted:text-highlight-foreground lg:min-h-9 lg:px-2.5 lg:text-sm [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
           className,
+          classProp,
         ),
       })}
     />
@@ -236,10 +238,10 @@ export const CommandItem = ({ className, value, disabled, onClick, ...props }: C
 }
 
 /** Texto secundario a la derecha de una opción: un atajo, una dirección. */
-export const CommandShortcut = ({ className, ...props }: ComponentProps<'span'>) => (
+export const CommandShortcut = ({ className, class: classProp, ...props }: ComponentProps<'span'>) => (
   <span
     data-slot="command-shortcut"
-    className={cn('ml-auto truncate text-xs text-muted-foreground', className)}
+    className={cn('ml-auto truncate text-xs text-muted-foreground', className, classProp)}
     {...props}
   />
 )

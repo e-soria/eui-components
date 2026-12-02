@@ -10,6 +10,7 @@ type HighlightMessageProps = {
   /** Siempre texto, en un `<p>`. */
   description?: string
   className?: string
+  class?: string
 }
 
 /** Dato destacado de una pantalla, en ámbar; no es una alerta, así que no lleva rol. */
@@ -19,12 +20,14 @@ export const HighlightMessage = ({
   title,
   description,
   className,
+  class: classProp,
 }: HighlightMessageProps) => (
   <div
     data-slot="highlight-message"
     className={cn(
       'highlight-message flex items-center gap-3 rounded-xl border border-amber-color/40 bg-amber-color/10 px-3 py-2.5 text-sm text-amber-color',
       className,
+      classProp,
     )}
   >
     {Icon ? (

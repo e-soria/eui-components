@@ -40,6 +40,7 @@ export const IconButton = ({
   variant = 'ghost',
   tooltip = false,
   className,
+  class: classProp,
   ...buttonProps
 }: IconButtonProps) => {
   const button = (
@@ -48,7 +49,7 @@ export const IconButton = ({
       variant={variant}
       size="icon"
       aria-label={label}
-      className={cn(iconButtonVariants({ size }), className)}
+      className={cn(iconButtonVariants({ size }), className, classProp)}
     >
       {icon}
     </Button>

@@ -10,21 +10,22 @@ import { useRender, type UseRenderOptions } from '../utils/useRender'
 export const Pagination = ({
   'aria-label': ariaLabel = 'Paginación',
   className,
+  class: classProp,
   ...props
 }: ComponentProps<'nav'>) => (
   <nav
     data-slot="pagination"
     aria-label={ariaLabel}
-    className={cn('flex w-full justify-center', className)}
+    className={cn('flex w-full justify-center', className, classProp)}
     {...props}
   />
 )
 
 /** La lista de páginas. */
-export const PaginationContent = ({ className, ...props }: ComponentProps<'ul'>) => (
+export const PaginationContent = ({ className, class: classProp, ...props }: ComponentProps<'ul'>) => (
   <ul
     data-slot="pagination-content"
-    className={cn('flex flex-wrap items-center gap-1', className)}
+    className={cn('flex flex-wrap items-center gap-1', className, classProp)}
     {...props}
   />
 )
@@ -46,6 +47,7 @@ type PaginationLinkProps = ComponentProps<'a'> & { render?: UseRenderOptions['re
  */
 export const PaginationLink = ({
   className,
+  class: classProp,
   isActive = false,
   size = 'icon',
   render,
@@ -60,6 +62,7 @@ export const PaginationLink = ({
           buttonVariants({ variant: isActive ? 'outline' : 'ghost', size }),
           'aria-disabled:pointer-events-none aria-disabled:opacity-50',
           className,
+          classProp,
         ),
       },
       props,
@@ -91,11 +94,11 @@ export const PaginationNext = ({
 )
 
 /** Los «…» entre páginas que no se muestran. */
-export const PaginationEllipsis = ({ className, ...props }: ComponentProps<'span'>) => (
+export const PaginationEllipsis = ({ className, class: classProp, ...props }: ComponentProps<'span'>) => (
   <span
     data-slot="pagination-ellipsis"
     aria-hidden="true"
-    className={cn('flex size-11 items-center justify-center text-muted-foreground', className)}
+    className={cn('flex size-11 items-center justify-center text-muted-foreground', className, classProp)}
     {...props}
   >
     <MoreHorizontalIcon className="size-4" />

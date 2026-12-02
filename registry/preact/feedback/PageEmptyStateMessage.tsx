@@ -11,6 +11,7 @@ type PageEmptyStateMessageProps = {
   /** Va bajo el texto tal cual; para botones, `EmptyStateActions`. */
   children?: ComponentChildren
   className?: string
+  class?: string
 }
 
 /** Estado vacío de una página entera; reemplaza a su contenido, así que el título es el `<h1>`. */
@@ -20,12 +21,14 @@ export const PageEmptyStateMessage = ({
   description,
   children,
   className,
+  class: classProp,
 }: PageEmptyStateMessageProps) => (
   <div
     data-slot="page-empty-state-message"
     className={cn(
       'relative isolate flex min-h-[420px] flex-col items-center justify-center gap-6 overflow-hidden rounded-3xl border border-border/60 bg-card px-6 py-16 text-center',
       className,
+      classProp,
     )}
   >
     <div

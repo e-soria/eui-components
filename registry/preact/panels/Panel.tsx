@@ -14,13 +14,14 @@ export const Panel = ({
   title,
   variant = 'default',
   className,
+  class: classProp,
   children,
   ...props
 }: PanelProps) => (
   <section
     data-slot="panel"
     data-variant={variant}
-    className={cn('group/panel flex flex-col gap-2', className)}
+    className={cn('group/panel flex flex-col gap-2', className, classProp)}
     {...props}
   >
     {title ? (

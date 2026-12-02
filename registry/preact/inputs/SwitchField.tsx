@@ -12,6 +12,8 @@ type SwitchFieldBaseProps = {
   /** Guardando: sigue enfocable pero no cambia (`readOnly` + `aria-busy`) y se ve atenuado. */
   busy?: boolean
   className?: string
+
+  class?: string
 }
 
 type SwitchFieldRowProps = SwitchFieldBaseProps & {
@@ -31,7 +33,7 @@ type SwitchFieldProps = SwitchFieldRowProps | SwitchFieldHeaderProps
 
 /** Switch con su etiqueta: toda la etiqueta es clickeable. */
 export const SwitchField = (props: SwitchFieldProps) => {
-  const { id, label, checked, onCheckedChange, busy = false, className } = props
+  const { id, label, checked, onCheckedChange, busy = false, className, class: classProp } = props
   const generatedId = useStableId()
   const switchId = id ?? generatedId
   const descriptionId = `${switchId}-description`
@@ -47,6 +49,7 @@ export const SwitchField = (props: SwitchFieldProps) => {
         'switch-field group/switch-field flex cursor-pointer data-busy:cursor-progress',
         isHeader ? 'items-center gap-2' : 'items-start justify-between gap-4',
         className,
+        classProp,
       )}
     >
       {isHeader ? (

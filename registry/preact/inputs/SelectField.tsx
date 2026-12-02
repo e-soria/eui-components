@@ -26,6 +26,8 @@ type SelectFieldProps<TValue extends string> = {
   error?: string
   id?: string
   className?: string
+
+  class?: string
   triggerClassName?: string
 }
 
@@ -43,6 +45,7 @@ export const SelectField = <TValue extends string>({
   error,
   id,
   className,
+  class: classProp,
   triggerClassName,
 }: SelectFieldProps<TValue>) => {
   const generatedId = useStableId()
@@ -51,7 +54,7 @@ export const SelectField = <TValue extends string>({
   const selectedLabel = options.find((option) => option.value === value)?.label ?? valueLabel
 
   return (
-    <div data-slot="select-field" className={cn('select-field flex flex-col gap-3', className)}>
+    <div data-slot="select-field" className={cn('select-field flex flex-col gap-3', className, classProp)}>
       <FieldLabel htmlFor={triggerId} required={required} hideRequiredHint={hideRequiredHint}>
         {label}
       </FieldLabel>

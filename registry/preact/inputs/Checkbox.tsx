@@ -43,6 +43,7 @@ const stateAttrs = (api: checkbox.Api) => ({
 /** Checkbox crudo, para matrices con el label en el encabezado; con label se usa `CheckboxField`. */
 export const Checkbox = ({
   className,
+  class: classProp,
   id,
   checked,
   defaultChecked,
@@ -112,6 +113,7 @@ export const Checkbox = ({
             // Zag pone el foco en el input: su equivalente de focus-visible, disabled y aria-checked.
             'data-focus-visible:border-ring data-focus-visible:ring-3 data-focus-visible:ring-ring/50 data-disabled:cursor-not-allowed data-disabled:opacity-50 aria-invalid:data-checked:border-brand',
             className,
+            classProp,
           ),
         })}
       >

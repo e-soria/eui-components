@@ -46,11 +46,12 @@ type BadgeProps = {
   label: string
   icon?: LucideIcon
   className?: string
+  class?: string
 } & VariantProps<typeof badgeVariants>
 
 /** Etiqueta corta en mayúsculas: `solid` para estados y categorías, `outline` para identidades. */
-export const Badge = ({ label, tone, variant, icon: Icon, size, className }: BadgeProps) => (
-  <span data-slot="badge" className={cn(badgeVariants({ variant, tone, size }), className)}>
+export const Badge = ({ label, tone, variant, icon: Icon, size, className, class: classProp }: BadgeProps) => (
+  <span data-slot="badge" className={cn(badgeVariants({ variant, tone, size }), className, classProp)}>
     {Icon ? <Icon aria-hidden="true" /> : null}
     {label}
   </span>

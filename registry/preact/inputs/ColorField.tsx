@@ -31,6 +31,8 @@ type ColorFieldProps = {
   error?: string
   hint?: ComponentChildren
   className?: string
+
+  class?: string
 }
 
 // Color con el que abre el selector mientras no se haya elegido uno propio.
@@ -80,6 +82,7 @@ export const ColorField = ({
   error,
   hint,
   className,
+  class: classProp,
 }: ColorFieldProps) => {
   const labelId = useStableId()
   const footerId = useStableId()
@@ -100,7 +103,7 @@ export const ColorField = ({
   }
 
   return (
-    <div data-slot="color-field" className={cn('color-field flex flex-col gap-3', className)}>
+    <div data-slot="color-field" className={cn('color-field flex flex-col gap-3', className, classProp)}>
       <FieldLabel id={labelId} required={required} hideRequiredHint={hideRequiredHint}>
         {label}
       </FieldLabel>

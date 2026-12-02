@@ -109,6 +109,7 @@ type TooltipContentProps = ComponentProps<'div'> & {
 /** Globo con flecha en contraste invertido, arriba del elemento por defecto. */
 export const TooltipContent = ({
   className,
+  class: classProp,
   side = 'top',
   sideOffset = 4,
   align = 'center',
@@ -142,6 +143,7 @@ export const TooltipContent = ({
             className: cn(
               'z-50 inline-flex w-fit max-w-xs origin-(--transform-origin) items-center gap-1.5 rounded-md bg-foreground px-3 py-1.5 text-sm text-background data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
               className,
+              classProp,
             ),
           })}
         >

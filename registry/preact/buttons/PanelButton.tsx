@@ -45,13 +45,14 @@ export const PanelButton = ({
   title,
   description,
   className,
+  class: classProp,
   ...buttonProps
 }: PanelButtonProps) => (
   <Button
     variant="ghost"
     size="row"
     data-tone={tone}
-    className={cn(panelButtonVariants({ tone }), className)}
+    className={cn(panelButtonVariants({ tone }), className, classProp)}
     {...buttonProps}
   >
     <span className="flex min-w-0 flex-1 items-center gap-3">

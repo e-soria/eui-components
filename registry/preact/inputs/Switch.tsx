@@ -31,6 +31,7 @@ type SwitchProps = Omit<
 /** Switch crudo; con label se usa `SwitchField`. */
 export const Switch = ({
   className,
+  class: classProp,
   size = 'default',
   id,
   checked,
@@ -102,6 +103,7 @@ export const Switch = ({
             // Zag pone el foco en el input: equivalente de focus-visible.
             'data-focus-visible:border-ring data-focus-visible:ring-3 data-focus-visible:ring-ring/50',
             className,
+            classProp,
           ),
         })}
       >

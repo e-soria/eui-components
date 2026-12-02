@@ -4,12 +4,14 @@ import { cn } from '../utils/cn'
 
 type SeparatorProps = Omit<ComponentProps<'div'>, 'className'> & {
   className?: string
+  class?: string
   orientation?: 'horizontal' | 'vertical'
 }
 
 /** Línea divisoria de 1 px que se desvanece hacia los bordes. */
 export const Separator = ({
   className,
+  class: classProp,
   orientation = 'horizontal',
   ...props
 }: SeparatorProps) => (
@@ -22,6 +24,7 @@ export const Separator = ({
     className={cn(
       'h-px w-full shrink-0 bg-gradient-to-r from-transparent via-border to-transparent',
       className,
+      classProp,
     )}
     {...props}
   />

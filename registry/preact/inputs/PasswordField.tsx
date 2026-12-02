@@ -29,6 +29,7 @@ export const PasswordField = ({
   icon,
   id,
   className,
+  class: classProp,
   required,
   hideRequiredHint,
   toggleLabel = 'Mostrar contraseña',
@@ -58,7 +59,7 @@ export const PasswordField = ({
           required={required}
           aria-invalid={!!error}
           aria-describedby={describedBy || undefined}
-          className={cn('pr-11', icon && 'pl-9', className)}
+          className={cn('pr-11', icon && 'pl-9', className, classProp)}
           {...inputProps}
         />
         <Button

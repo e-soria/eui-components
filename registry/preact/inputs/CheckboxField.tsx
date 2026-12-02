@@ -15,6 +15,8 @@ type CheckboxFieldProps = {
   /** `row`: en línea, sin fondo. `card`: fila con borde, toda clickeable y resaltada al marcarla. */
   variant?: 'row' | 'card'
   className?: string
+
+  class?: string
   /** Clases del `<label>` clickeable. */
   controlClassName?: string
 }
@@ -30,6 +32,7 @@ export const CheckboxField = ({
   disabled,
   variant = 'row',
   className,
+  class: classProp,
   controlClassName,
 }: CheckboxFieldProps) => {
   const generatedId = useStableId()
@@ -39,7 +42,7 @@ export const CheckboxField = ({
   return (
     <div
       data-slot="checkbox-field"
-      className={cn('checkbox-field flex flex-col gap-1.5', className)}
+      className={cn('checkbox-field flex flex-col gap-1.5', className, classProp)}
     >
       <label
         htmlFor={fieldId}

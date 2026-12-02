@@ -21,6 +21,7 @@ export const tabNavItemVariants = cva(
 /** Barra de pestañas hechas de enlaces: cada pestaña es una página o una URL. */
 export const TabNav = ({
   className,
+  class: classProp,
   ...props
 }: ComponentProps<'nav'> & { 'aria-label': string }) => (
   <nav
@@ -30,6 +31,7 @@ export const TabNav = ({
     className={cn(
       'flex overflow-x-auto overflow-y-hidden [scrollbar-width:none] shadow-[inset_0_-1px_0_var(--border)]',
       className,
+      classProp,
     )}
     {...props}
   />
@@ -39,13 +41,13 @@ type TabNavItemProps = ComponentProps<'a'> & { render?: UseRenderOptions['render
   Pick<VariantProps<typeof tabNavItemVariants>, 'isCurrent'>
 
 /** Una pestaña; con `render={<Link />}` usa el enlace del framework e `isCurrent` marca la abierta. */
-export const TabNavItem = ({ className, isCurrent = false, render, ...props }: TabNavItemProps) =>
+export const TabNavItem = ({ className, class: classProp, isCurrent = false, render, ...props }: TabNavItemProps) =>
   useRender({
     defaultTagName: 'a',
     props: mergeProps<Record<string, any>>(
       {
         'aria-current': isCurrent ? 'page' : undefined,
-        className: cn(tabNavItemVariants({ isCurrent }), className),
+        className: cn(tabNavItemVariants({ isCurrent }), className, classProp),
       },
       props,
     ),

@@ -112,6 +112,16 @@ describe('Chart SSR', () => {
 })
 
 describe('ChartContainer al montar', () => {
+  test('el canvas sigue el alto del contenedor: responsive sin aspect ratio y envoltorio que lo llena', () => {
+    render(<ChartContainer config={config} type="bar" data={data} xKey="month" className="h-64" />)
+    const { options } = lastChart().config
+    expect(options.responsive).toBe(true)
+    expect(options.maintainAspectRatio).toBe(false)
+    expect(container().classList).toContain('h-64')
+    const wrapper = lastChart().canvas.parentElement!
+    for (const token of ['relative', 'h-full', 'min-h-0', 'w-full', 'flex-1']) expect(wrapper.classList).toContain(token)
+  })
+
   test('area → line con fill, un dataset por serie, labels de xKey', () => {
     render(<ChartContainer config={config} type="area" data={data} xKey="month" />)
     expect(fake.instances).toHaveLength(1)

@@ -139,6 +139,7 @@ type SheetContentProps = ComponentProps<'div'> &
 /** Panel con fondo oscurecido; `data-side` permite ajustar por lado desde afuera. */
 export const SheetContent = ({
   className,
+  class: classProp,
   children,
   side = 'right',
   showCloseButton = true,
@@ -172,7 +173,7 @@ export const SheetContent = ({
             ...transitionAttrs,
             'data-slot': 'sheet-content',
             'data-side': side,
-            className: cn(sheetVariants({ side }), className),
+            className: cn(sheetVariants({ side }), className, classProp),
           })}
         >
           {children}
@@ -190,48 +191,48 @@ export const SheetContent = ({
   )
 }
 
-export const SheetHeader = ({ className, ...props }: ComponentProps<'div'>) => (
-  <div data-slot="sheet-header" className={cn('flex flex-col gap-0.5 p-4', className)} {...props} />
+export const SheetHeader = ({ className, class: classProp, ...props }: ComponentProps<'div'>) => (
+  <div data-slot="sheet-header" className={cn('flex flex-col gap-0.5 p-4', className, classProp)} {...props} />
 )
 
 /** Cuerpo con scroll propio entre el encabezado y el pie. */
-export const SheetBody = ({ className, ...props }: ComponentProps<'div'>) => (
+export const SheetBody = ({ className, class: classProp, ...props }: ComponentProps<'div'>) => (
   <div
     data-slot="sheet-body"
-    className={cn('flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4', className)}
+    className={cn('flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4', className, classProp)}
     {...props}
   />
 )
 
-export const SheetFooter = ({ className, ...props }: ComponentProps<'div'>) => (
+export const SheetFooter = ({ className, class: classProp, ...props }: ComponentProps<'div'>) => (
   <div
     data-slot="sheet-footer"
-    className={cn('mt-auto flex flex-col gap-2 p-4', className)}
+    className={cn('mt-auto flex flex-col gap-2 p-4', className, classProp)}
     {...props}
   />
 )
 
-export const SheetTitle = ({ className, ...props }: ComponentProps<'h2'>) => {
+export const SheetTitle = ({ className, class: classProp, ...props }: ComponentProps<'h2'>) => {
   const context = useDialogContext('SheetTitle')
   useDialogPart(context, 'title')
   return (
     <h2
       {...mergeProps<Record<string, any>>(context.api.getTitleProps(), props, {
         'data-slot': 'sheet-title',
-        className: cn('font-heading text-base font-medium text-foreground', className),
+        className: cn('font-heading text-base font-medium text-foreground', className, classProp),
       })}
     />
   )
 }
 
-export const SheetDescription = ({ className, ...props }: ComponentProps<'p'>) => {
+export const SheetDescription = ({ className, class: classProp, ...props }: ComponentProps<'p'>) => {
   const context = useDialogContext('SheetDescription')
   useDialogPart(context, 'description')
   return (
     <p
       {...mergeProps<Record<string, any>>(context.api.getDescriptionProps(), props, {
         'data-slot': 'sheet-description',
-        className: cn('text-sm text-muted-foreground', className),
+        className: cn('text-sm text-muted-foreground', className, classProp),
       })}
     />
   )

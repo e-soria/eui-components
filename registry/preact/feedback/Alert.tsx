@@ -25,10 +25,11 @@ type AlertProps = {
   /** Reemplaza el ícono de la variante. */
   icon?: LucideIcon
   className?: string
+  class?: string
 }
 
 /** Alerta en línea que comunica un error, un éxito o un aviso. */
-export const Alert = ({ variant = 'info', title, description, icon, className }: AlertProps) => {
+export const Alert = ({ variant = 'info', title, description, icon, className, class: classProp }: AlertProps) => {
   const Icon =
     icon ??
     { success: CheckCircle2, error: AlertCircle, warning: AlertTriangle, info: Info }[variant]
@@ -36,7 +37,7 @@ export const Alert = ({ variant = 'info', title, description, icon, className }:
   const role = variant === 'error' ? 'alert' : variant === 'success' ? 'status' : undefined
 
   return (
-    <div data-slot="alert" role={role} className={cn(alertVariants({ variant }), className)}>
+    <div data-slot="alert" role={role} className={cn(alertVariants({ variant }), className, classProp)}>
       <span
         aria-hidden="true"
         className="alert__icon-tile grid size-8 shrink-0 place-items-center rounded-lg bg-current/15"

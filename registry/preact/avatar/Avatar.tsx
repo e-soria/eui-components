@@ -65,6 +65,7 @@ type AvatarNameProps =
 
 type AvatarProps = AvatarNameProps & {
   className?: string
+  class?: string
 } & VariantProps<typeof avatarVariants>
 
 const initialOf = (word: string | undefined): string => word?.trim().charAt(0) ?? ''
@@ -82,14 +83,14 @@ const initialsOf = (nameProps: AvatarNameProps): string => {
 }
 
 /** Círculo con las iniciales de una persona; decorativo, va junto a su nombre visible. */
-export const Avatar = ({ size, tone, interactive, className, ...nameProps }: AvatarProps) => {
+export const Avatar = ({ size, tone, interactive, className, class: classProp, ...nameProps }: AvatarProps) => {
   const initials = initialsOf(nameProps).toUpperCase() || '··'
 
   return (
     <span
       data-slot="avatar"
       aria-hidden="true"
-      className={cn(avatarVariants({ tone, size, interactive }), className)}
+      className={cn(avatarVariants({ tone, size, interactive }), className, classProp)}
     >
       {initials}
     </span>

@@ -60,6 +60,7 @@ type RenderProp = UseRenderOptions['render']
 type ButtonProps = Omit<ComponentProps<'button'>, 'className'> &
   VariantProps<typeof buttonVariants> & {
     className?: string
+    class?: string
     render?: RenderProp
   }
 
@@ -83,13 +84,14 @@ const ButtonLink = ({ render, className, children, ...props }: ButtonLinkProps) 
 /** Botón nativo (`<button type="button">`); con un `render` de enlace (`<Link>`) se dibuja como enlace. */
 export const Button = ({
   className,
+  class: classProp,
   variant = 'primary',
   size = 'default',
   children,
   render,
   ...props
 }: ButtonProps) => {
-  const buttonClassName = cn(buttonVariants({ variant, size, className }))
+  const buttonClassName = cn(buttonVariants({ variant, size, className }), classProp)
   const content =
     variant === 'primary' ? (
       <>

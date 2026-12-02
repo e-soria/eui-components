@@ -12,6 +12,7 @@ type FieldLabelProps = {
   requiredHint?: string
   optionalHint?: string
   className?: string
+  class?: string
 }
 
 /** Label de un campo con el sufijo `(obligatorio)` u `(opcional)`. */
@@ -24,6 +25,7 @@ export const FieldLabel = ({
   requiredHint = '(obligatorio)',
   optionalHint = '(opcional)',
   className,
+  class: classProp,
 }: FieldLabelProps) => (
   <label
     id={id}
@@ -32,6 +34,7 @@ export const FieldLabel = ({
     className={cn(
       'flex items-center gap-2 text-sm leading-none font-medium select-none peer-disabled:cursor-not-allowed peer-disabled:opacity-50',
       className,
+      classProp,
     )}
   >
     {children}

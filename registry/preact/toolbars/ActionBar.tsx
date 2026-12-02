@@ -11,6 +11,7 @@ type ActionBarProps = {
   /** `sm` 36 px, `md` 40 px (default) o `lg` 48 px, igual en mobile y escritorio. */
   size?: 'sm' | 'md' | 'lg'
   className?: string
+  class?: string
 }
 
 // Patrón toolbar de WAI-ARIA (Zag no lo tiene): foco móvil entre `[data-toolbar-item]`, en orden del DOM.
@@ -74,7 +75,7 @@ const useRovingFocus = () => {
 }
 
 /** Barra de acciones flotante al pie; va al final del contenido y se centra a la derecha de `--action-bar-inset-left`. */
-export const ActionBar = ({ ariaLabel, children, size = 'md', className }: ActionBarProps) => {
+export const ActionBar = ({ ariaLabel, children, size = 'md', className, class: classProp }: ActionBarProps) => {
   const roving = useRovingFocus()
   return (
     <div data-slot="action-bar" data-size={size} className="group/action-bar contents">
@@ -96,6 +97,7 @@ export const ActionBar = ({ ariaLabel, children, size = 'md', className }: Actio
           className={cn(
             'action-bar pointer-events-auto grid max-w-full auto-cols-fr grid-flow-col gap-1.5 rounded-full bg-card/95 p-1.5 shadow-[0_24px_48px_-12px_rgb(0_0_0/0.9),0_8px_16px_-8px_rgb(0_0_0/0.6)] ring-1 ring-foreground/12 backdrop-blur-xl group-data-[size=sm]/action-bar:auto-cols-auto group-data-[size=sm]/action-bar:gap-1 group-data-[size=sm]/action-bar:p-1',
             className,
+            classProp,
           )}
         >
           {children}
@@ -127,6 +129,7 @@ type ActionBarActionProps = {
   /** Nombre para lectores de pantalla cuando el texto visible es corto. */
   accessibleLabel?: string
   className?: string
+  class?: string
 } & VariantProps<typeof actionBarActionVariants> &
   (
     | {
@@ -145,10 +148,11 @@ export const ActionBarAction = ({
   label,
   accessibleLabel,
   className,
+  class: classProp,
   tone,
   ...action
 }: ActionBarActionProps) => {
-  const actionClassName = cn(actionBarActionVariants({ tone }), className)
+  const actionClassName = cn(actionBarActionVariants({ tone }), className, classProp)
   const content = (
     <>
       <span aria-hidden="true" className="flex shrink-0 items-center">

@@ -27,6 +27,7 @@ export const DialogTrigger = (props: TriggerProps) => <DialogTriggerPart dataSlo
 /** Tarjeta centrada con fondo oscurecido y sin ✕: se cierra con sus botones, Esc o tocando afuera. */
 export const DialogContent = ({
   className,
+  class: classProp,
   children,
   initialFocus,
   ...props
@@ -54,6 +55,7 @@ export const DialogContent = ({
             className: cn(
               'fixed top-1/2 left-1/2 z-[60] grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-popover p-6 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
               className,
+              classProp,
             ),
           })}
         >
@@ -64,27 +66,27 @@ export const DialogContent = ({
   )
 }
 
-export const DialogTitle = ({ className, ...props }: ComponentProps<'h2'>) => {
+export const DialogTitle = ({ className, class: classProp, ...props }: ComponentProps<'h2'>) => {
   const context = useDialogContext('DialogTitle')
   useDialogPart(context, 'title')
   return (
     <h2
       {...mergeProps<Record<string, any>>(context.api.getTitleProps(), props, {
         'data-slot': 'dialog-title',
-        className: cn('font-heading text-base leading-none font-medium', className),
+        className: cn('font-heading text-base leading-none font-medium', className, classProp),
       })}
     />
   )
 }
 
-export const DialogDescription = ({ className, ...props }: ComponentProps<'p'>) => {
+export const DialogDescription = ({ className, class: classProp, ...props }: ComponentProps<'p'>) => {
   const context = useDialogContext('DialogDescription')
   useDialogPart(context, 'description')
   return (
     <p
       {...mergeProps<Record<string, any>>(context.api.getDescriptionProps(), props, {
         'data-slot': 'dialog-description',
-        className: cn('text-sm text-muted-foreground', className),
+        className: cn('text-sm text-muted-foreground', className, classProp),
       })}
     />
   )

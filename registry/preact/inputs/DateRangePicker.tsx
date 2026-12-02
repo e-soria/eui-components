@@ -13,6 +13,7 @@ type DateRangePickerProps = {
   fromLabel?: string
   toLabel?: string
   className?: string
+  class?: string
 }
 
 /** Rango de fechas con dos inputs nativos, para filtros de tablas. */
@@ -22,10 +23,11 @@ export const DateRangePicker = ({
   fromLabel = 'Desde',
   toLabel = 'Hasta',
   className,
+  class: classProp,
 }: DateRangePickerProps) => (
   <div
     data-slot="date-range-picker"
-    className={cn('date-range-picker flex flex-col gap-2 sm:flex-row sm:items-center', className)}
+    className={cn('date-range-picker flex flex-col gap-2 sm:flex-row sm:items-center', className, classProp)}
   >
     <Input
       type="date"

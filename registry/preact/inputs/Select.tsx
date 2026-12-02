@@ -151,7 +151,7 @@ export const Select = ({
   )
 }
 
-export const SelectGroup = ({ className, ...props }: ComponentProps<'div'>) => {
+export const SelectGroup = ({ className, class: classProp, ...props }: ComponentProps<'div'>) => {
   const api = useSelect('SelectGroup')
   const id = useStableId()
   return (
@@ -159,7 +159,7 @@ export const SelectGroup = ({ className, ...props }: ComponentProps<'div'>) => {
       <div
         {...mergeProps<Record<string, any>>(api.getItemGroupProps({ id }), props, {
           'data-slot': 'select-group',
-          className: cn('flex scroll-my-1 flex-col gap-0.5', className),
+          className: cn('flex scroll-my-1 flex-col gap-0.5', className, classProp),
         })}
       />
     </SelectGroupContext.Provider>
@@ -173,7 +173,7 @@ type SelectValueProps = Omit<ComponentProps<'span'>, 'children'> & {
 }
 
 /** Muestra el label de la opción elegida; si no está en la colección, el valor crudo (como base-ui). */
-export const SelectValue = ({ className, placeholder, children, ...props }: SelectValueProps) => {
+export const SelectValue = ({ className, class: classProp, placeholder, children, ...props }: SelectValueProps) => {
   const api = useSelect('SelectValue')
   const current = api.value[0] ?? null
   const content =
@@ -189,7 +189,7 @@ export const SelectValue = ({ className, placeholder, children, ...props }: Sele
       {...mergeProps<Record<string, any>>(api.getValueTextProps(), props, {
         'data-slot': 'select-value',
         'data-placeholder': current == null ? '' : undefined,
-        className: cn('flex flex-1 text-left', className),
+        className: cn('flex flex-1 text-left', className, classProp),
       })}
     >
       {content}
@@ -203,6 +203,7 @@ type SelectTriggerProps = Omit<ComponentProps<'button'>, 'size'> & {
 
 export const SelectTrigger = ({
   className,
+  class: classProp,
   size = 'default',
   children,
   // El id lo fija `Select` en Zag (`ids.trigger`) al leer los hijos; aquí manda el de la máquina.
@@ -222,6 +223,7 @@ export const SelectTrigger = ({
         className: cn(
           "flex w-fit cursor-pointer items-center justify-between gap-1.5 rounded-[6px] border border-input bg-transparent py-2 pr-2 pl-2.5 text-sm whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground data-[size=default]:h-12 data-[size=sm]:h-7 data-[size=sm]:rounded-[min(var(--radius-md),10px)] *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:bg-input-background dark:hover:bg-foreground/5 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
           className,
+          classProp,
         ),
       })}
     >
@@ -246,6 +248,7 @@ type SelectContentProps = ComponentProps<'div'> & {
 /** Lista flotante del ancho del campo; por defecto se alinea con la opción elegida. */
 export const SelectContent = ({
   className,
+  class: classProp,
   children,
   // La posición la lee `Select` de estas props al crear la máquina.
   side: _side,
@@ -282,6 +285,7 @@ export const SelectContent = ({
               // Zag da el ancho del trigger en --reference-width; base-ui lo llama --anchor-width.
               '[--anchor-width:var(--reference-width)]',
               className,
+              classProp,
             ),
           })}
         >
@@ -294,14 +298,14 @@ export const SelectContent = ({
   )
 }
 
-export const SelectLabel = ({ className, ...props }: ComponentProps<'div'>) => {
+export const SelectLabel = ({ className, class: classProp, ...props }: ComponentProps<'div'>) => {
   const api = useSelect('SelectLabel')
   const groupId = useContext(SelectGroupContext) ?? ''
   return (
     <div
       {...mergeProps<Record<string, any>>(api.getItemGroupLabelProps({ htmlFor: groupId }), props, {
         'data-slot': 'select-label',
-        className: cn('px-3 py-1.5 text-xs font-semibold text-muted-foreground lg:px-2.5', className),
+        className: cn('px-3 py-1.5 text-xs font-semibold text-muted-foreground lg:px-2.5', className, classProp),
       })}
     />
   )
@@ -313,7 +317,7 @@ type SelectItemProps = Omit<ComponentProps<'div'>, 'value'> & {
 }
 
 // 44 px de alto en mobile (área táctil) y 36 px desde `lg`.
-export const SelectItem = ({ className, children, value, disabled, ...props }: SelectItemProps) => {
+export const SelectItem = ({ className, class: classProp, children, value, disabled, ...props }: SelectItemProps) => {
   const api = useSelect('SelectItem')
   const item = api.collection.find(value) ?? { value, label: textOf(children), disabled }
   const { selected } = api.getItemState({ item })
@@ -327,6 +331,7 @@ export const SelectItem = ({ className, children, value, disabled, ...props }: S
           // Zag no mueve el foco a la opción (aria-activedescendant): el equivalente de focus: es data-highlighted.
           'data-highlighted:bg-highlight data-highlighted:text-highlight-foreground not-data-[variant=destructive]:data-highlighted:**:text-highlight-foreground',
           className,
+          classProp,
         ),
       })}
     >
@@ -346,14 +351,14 @@ export const SelectItem = ({ className, children, value, disabled, ...props }: S
 }
 
 // Un listbox solo admite option y group: la línea es decorativa y queda fuera del árbol accesible.
-export const SelectSeparator = ({ className, ...props }: ComponentProps<'div'>) => (
+export const SelectSeparator = ({ className, class: classProp, ...props }: ComponentProps<'div'>) => (
   <div
     role="separator"
     aria-hidden="true"
     aria-orientation="horizontal"
     data-orientation="horizontal"
     data-slot="select-separator"
-    className={cn('pointer-events-none -mx-1 my-1 h-px bg-separator', className)}
+    className={cn('pointer-events-none -mx-1 my-1 h-px bg-separator', className, classProp)}
     {...props}
   />
 )

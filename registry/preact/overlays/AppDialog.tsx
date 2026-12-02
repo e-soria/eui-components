@@ -54,6 +54,8 @@ type AppDialogProps = {
   busy?: boolean
   initialFocus?: ComponentProps<typeof DialogContent>['initialFocus']
   className?: string
+
+  class?: string
   /** Cuerpo alineado a la izquierda, con scroll propio. */
   children?: ComponentChildren
 } & VariantProps<typeof appDialogVariants>
@@ -79,6 +81,7 @@ export const AppDialog = ({
   busy = false,
   initialFocus,
   className,
+  class: classProp,
   children,
 }: AppDialogProps) => {
   // Zag no deja cancelar un cierre (base-ui: `eventDetails.cancel()`): el Dialog va siempre controlado, con
@@ -96,7 +99,7 @@ export const AppDialog = ({
       <DialogContent
         initialFocus={initialFocus}
         data-layout={layout}
-        className={cn(appDialogVariants({ layout, size, tone }), className)}
+        className={cn(appDialogVariants({ layout, size, tone }), className, classProp)}
       >
         <div className="app-dialog-header flex shrink-0 flex-col items-center gap-4 px-6 pt-6 pb-4 text-center group-data-[layout=plain]/app-dialog:items-start group-data-[layout=plain]/app-dialog:border-b group-data-[layout=plain]/app-dialog:border-border group-data-[layout=plain]/app-dialog:py-5 group-data-[layout=plain]/app-dialog:text-left">
           {layout === 'plain'

@@ -73,7 +73,7 @@ type MenuTriggerProps = ComponentProps<'button'> & {
 }
 
 /** Lo que abre el menú; con `render` puede ser un `Button`, un `IconButton` o cualquier botón propio. */
-export const MenuTrigger = ({ className, render, ...props }: MenuTriggerProps) => {
+export const MenuTrigger = ({ className, class: classProp, render, ...props }: MenuTriggerProps) => {
   const { api } = useMenu('MenuTrigger')
   // Zag pone el lado y la posición en el trigger; base-ui no, y las clases no los leen.
   const { 'data-side': _side, 'data-placement': _placement, ...triggerProps } = api.getTriggerProps() as Record<
@@ -87,7 +87,7 @@ export const MenuTrigger = ({ className, render, ...props }: MenuTriggerProps) =
       'data-slot': 'menu-trigger',
       // Estado de base-ui que pueden leer las clases.
       'data-popup-open': api.open ? '' : undefined,
-      className: cn('cursor-pointer', className),
+      className: cn('cursor-pointer', className, classProp),
     }),
   })
 }
@@ -102,6 +102,7 @@ type MenuContentProps = ComponentProps<'div'> & {
 /** Lista flotante del menú, en un portal para que ningún contenedor la recorte. */
 export const MenuContent = ({
   className,
+  class: classProp,
   side = 'bottom',
   sideOffset = 8,
   align = 'end',
@@ -132,6 +133,7 @@ export const MenuContent = ({
             className: cn(
               'menu-content flex max-h-(--available-height) min-w-56 origin-(--transform-origin) flex-col gap-0.5 overflow-y-auto rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
               className,
+              classProp,
             ),
           })}
         >
@@ -171,7 +173,7 @@ type ItemOptions = VariantProps<typeof menuItemVariants> & {
 
 /** Props de un ítem: las de Zag más las del consumidor; el `onClick` no corre si está deshabilitado. */
 const useItemProps = (
-  { value, disabled, closeOnClick, label, variant, className, onClick, ...props }: ItemOptions & Record<string, any>,
+  { value, disabled, closeOnClick, label, variant, className, class: classProp, onClick, ...props }: ItemOptions & Record<string, any>,
   slot: string,
 ) => {
   const { api } = useMenu(slot)
@@ -186,7 +188,7 @@ const useItemProps = (
     onClick: disabled ? undefined : onClick,
     'data-slot': slot,
     'data-variant': variant ?? 'default',
-    className: cn(menuItemVariants({ variant }), className),
+    className: cn(menuItemVariants({ variant }), className, classProp),
   })
 }
 
@@ -214,7 +216,7 @@ type MenuGroupContextValue = { id: string; hasLabel: boolean; registerLabel: () 
 const MenuGroupContext = createContext<MenuGroupContextValue | null>(null)
 
 /** Grupo de opciones con un título opcional (`MenuGroupLabel`). */
-export const MenuGroup = ({ className, ...props }: ComponentProps<'div'>) => {
+export const MenuGroup = ({ className, class: classProp, ...props }: ComponentProps<'div'>) => {
   const { api } = useMenu('MenuGroup')
   const id = useStableId()
   const [hasLabel, setHasLabel] = useState(false)
@@ -230,7 +232,7 @@ export const MenuGroup = ({ className, ...props }: ComponentProps<'div'>) => {
           // Zag apunta al título aunque no exista: solo si está pintado.
           'aria-labelledby': hasLabel ? labelledby : undefined,
           'data-slot': 'menu-group',
-          className: cn('menu-group flex flex-col gap-0.5', className),
+          className: cn('menu-group flex flex-col gap-0.5', className, classProp),
         })}
       />
     </MenuGroupContext.Provider>
@@ -238,7 +240,7 @@ export const MenuGroup = ({ className, ...props }: ComponentProps<'div'>) => {
 }
 
 /** Título de un grupo; no se puede elegir. */
-export const MenuGroupLabel = ({ className, ...props }: ComponentProps<'div'>) => {
+export const MenuGroupLabel = ({ className, class: classProp, ...props }: ComponentProps<'div'>) => {
   const { api } = useMenu('MenuGroupLabel')
   const group = useContext(MenuGroupContext)
   if (!group) throw new Error('MenuGroupLabel va dentro de un MenuGroup')
@@ -250,6 +252,7 @@ export const MenuGroupLabel = ({ className, ...props }: ComponentProps<'div'>) =
         className: cn(
           'menu-group-label px-3 py-1.5 text-xs font-semibold text-muted-foreground lg:px-2.5',
           className,
+          classProp,
         ),
       })}
     />
@@ -257,13 +260,13 @@ export const MenuGroupLabel = ({ className, ...props }: ComponentProps<'div'>) =
 }
 
 /** Línea que separa dos grupos de opciones. */
-export const MenuSeparator = ({ className, ...props }: ComponentProps<'div'>) => {
+export const MenuSeparator = ({ className, class: classProp, ...props }: ComponentProps<'div'>) => {
   const { api } = useMenu('MenuSeparator')
   return (
     <div
       {...mergeProps<Record<string, any>>(api.getSeparatorProps(), props, {
         'data-slot': 'menu-separator',
-        className: cn('menu-separator pointer-events-none -mx-1 my-1 h-px bg-separator', className),
+        className: cn('menu-separator pointer-events-none -mx-1 my-1 h-px bg-separator', className, classProp),
       })}
     />
   )

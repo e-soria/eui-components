@@ -53,6 +53,7 @@ export const SidebarProvider = ({
   open: openProp,
   onOpenChange,
   className,
+  class: classProp,
   children,
   ...props
 }: SidebarProviderProps) => {
@@ -114,6 +115,7 @@ export const SidebarProvider = ({
           SIDEBAR_WIDTHS,
           'group/sidebar-wrapper flex min-h-svh w-full has-data-[variant=inset]:bg-sidebar',
           className,
+          classProp,
         )}
         {...props}
       >
@@ -141,6 +143,7 @@ export const Sidebar = ({
   collapsible = 'offcanvas',
   mobileTitle = 'Navegación',
   className,
+  class: classProp,
   children,
   dir,
   ...props
@@ -154,6 +157,7 @@ export const Sidebar = ({
         className={cn(
           'flex h-full w-(--sidebar-width) flex-col bg-sidebar text-sidebar-foreground',
           className,
+          classProp,
         )}
         {...props}
       >
@@ -214,6 +218,7 @@ export const Sidebar = ({
             ? 'p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]'
             : 'border-border group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[side=left]:border-r group-data-[side=right]:border-l',
           className,
+          classProp,
         )}
         {...props}
       >
@@ -237,6 +242,7 @@ type SidebarTriggerProps = ComponentProps<typeof Button> & {
 /** Botón que pliega y despliega la columna, o abre la hoja en mobile. */
 export const SidebarTrigger = ({
   className,
+  class: classProp,
   onClick,
   label = 'Plegar o desplegar la navegación',
   ...props
@@ -250,7 +256,7 @@ export const SidebarTrigger = ({
       variant="ghost"
       size="icon-sm"
       aria-label={label}
-      className={cn(className)}
+      className={cn(className, classProp)}
       onClick={(event: any) => {
         ;(onClick as ((event: any) => void) | undefined)?.(event)
         toggleSidebar()
@@ -266,14 +272,14 @@ export const SidebarTrigger = ({
  * Todo lo que va a la derecha del sidebar; con `variant="inset"` queda en una tarjeta. Es un `<main>`;
  * si dentro va el `<header>` de la página, con `render={<div />}` y el `<main>` dentro.
  */
-export const SidebarInset = ({ className, render, ...props }: ComponentProps<'main'> & { render?: RenderProp }) =>
+export const SidebarInset = ({ className, class: classProp, render, ...props }: ComponentProps<'main'> & { render?: RenderProp }) =>
   useRender({
     defaultTagName: 'main',
     props: mergeProps<Record<string, any>>(
       {
         className: cn(
           'relative flex w-full min-w-0 flex-1 flex-col bg-background md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2',
-          className as string,
+          className as string, classProp,
         ),
       },
       props,
@@ -283,57 +289,58 @@ export const SidebarInset = ({ className, render, ...props }: ComponentProps<'ma
   })
 
 /** Cabecera de la columna: la marca o el selector de cuenta. */
-export const SidebarHeader = ({ className, ...props }: ComponentProps<'div'>) => (
+export const SidebarHeader = ({ className, class: classProp, ...props }: ComponentProps<'div'>) => (
   <div
     data-slot="sidebar-header"
     data-sidebar="header"
-    className={cn('flex flex-col gap-2 p-2', className)}
+    className={cn('flex flex-col gap-2 p-2', className, classProp)}
     {...props}
   />
 )
 
 /** Pie de la columna: la cuenta o los ajustes. */
-export const SidebarFooter = ({ className, ...props }: ComponentProps<'div'>) => (
+export const SidebarFooter = ({ className, class: classProp, ...props }: ComponentProps<'div'>) => (
   <div
     data-slot="sidebar-footer"
     data-sidebar="footer"
-    className={cn('flex flex-col gap-2 p-2', className)}
+    className={cn('flex flex-col gap-2 p-2', className, classProp)}
     {...props}
   />
 )
 
 /** Zona con scroll propio entre la cabecera y el pie. */
-export const SidebarContent = ({ className, ...props }: ComponentProps<'div'>) => (
+export const SidebarContent = ({ className, class: classProp, ...props }: ComponentProps<'div'>) => (
   <div
     data-slot="sidebar-content"
     data-sidebar="content"
     className={cn(
       'flex min-h-0 flex-1 flex-col gap-0 overflow-auto [scrollbar-width:none] group-data-[collapsible=icon]:overflow-hidden [&::-webkit-scrollbar]:hidden',
       className,
+      classProp,
     )}
     {...props}
   />
 )
 
 /** Grupo de enlaces con su título (`SidebarGroupLabel`). */
-export const SidebarGroup = ({ className, ...props }: ComponentProps<'div'>) => (
+export const SidebarGroup = ({ className, class: classProp, ...props }: ComponentProps<'div'>) => (
   <div
     data-slot="sidebar-group"
     data-sidebar="group"
-    className={cn('relative flex w-full min-w-0 flex-col p-2', className)}
+    className={cn('relative flex w-full min-w-0 flex-col p-2', className, classProp)}
     {...props}
   />
 )
 
 /** Título de un grupo; se desvanece y cede su alto al plegar, sin que los enlaces salten. */
-export const SidebarGroupLabel = ({ className, render, ...props }: ComponentProps<'div'> & { render?: RenderProp }) =>
+export const SidebarGroupLabel = ({ className, class: classProp, render, ...props }: ComponentProps<'div'> & { render?: RenderProp }) =>
   useRender({
     defaultTagName: 'div',
     props: mergeProps<Record<string, any>>(
       {
         className: cn(
           'flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium whitespace-nowrap text-sidebar-foreground/70 ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:ring-2 motion-reduce:transition-none [&>svg]:size-4 [&>svg]:shrink-0',
-          className as string,
+          className as string, classProp,
         ),
       },
       props,
@@ -346,31 +353,31 @@ export const SidebarGroupLabel = ({ className, render, ...props }: ComponentProp
   })
 
 /** Contenido de un grupo, bajo su título. */
-export const SidebarGroupContent = ({ className, ...props }: ComponentProps<'div'>) => (
+export const SidebarGroupContent = ({ className, class: classProp, ...props }: ComponentProps<'div'>) => (
   <div
     data-slot="sidebar-group-content"
     data-sidebar="group-content"
-    className={cn('w-full text-sm', className)}
+    className={cn('w-full text-sm', className, classProp)}
     {...props}
   />
 )
 
 /** Lista de enlaces de un grupo. */
-export const SidebarMenu = ({ className, ...props }: ComponentProps<'ul'>) => (
+export const SidebarMenu = ({ className, class: classProp, ...props }: ComponentProps<'ul'>) => (
   <ul
     data-slot="sidebar-menu"
     data-sidebar="menu"
-    className={cn('flex w-full min-w-0 flex-col gap-0.5', className)}
+    className={cn('flex w-full min-w-0 flex-col gap-0.5', className, classProp)}
     {...props}
   />
 )
 
 /** Un elemento de la lista: su botón y, si tiene, su badge o su submenú. */
-export const SidebarMenuItem = ({ className, ...props }: ComponentProps<'li'>) => (
+export const SidebarMenuItem = ({ className, class: classProp, ...props }: ComponentProps<'li'>) => (
   <li
     data-slot="sidebar-menu-item"
     data-sidebar="menu-item"
-    className={cn('group/menu-item relative', className)}
+    className={cn('group/menu-item relative', className, classProp)}
     {...props}
   />
 )
@@ -412,13 +419,14 @@ export const SidebarMenuButton = ({
   size = 'default',
   tooltip,
   className,
+  class: classProp,
   ...props
 }: SidebarMenuButtonProps) => {
   const { isMobile, state } = useSidebar()
   const menuButton = useRender({
     defaultTagName: 'button',
     props: mergeProps<Record<string, any>>(
-      { className: cn(sidebarMenuButtonVariants({ variant, size }), className as string) },
+      { className: cn(sidebarMenuButtonVariants({ variant, size }), className as string, classProp) },
       props,
     ),
     render: tooltip ? <TooltipTrigger render={render} /> : render,
@@ -443,37 +451,39 @@ export const SidebarMenuButton = ({
 }
 
 /** Número o etiqueta a la derecha de un elemento; se oculta con la columna plegada. */
-export const SidebarMenuBadge = ({ className, ...props }: ComponentProps<'div'>) => (
+export const SidebarMenuBadge = ({ className, class: classProp, ...props }: ComponentProps<'div'>) => (
   <div
     data-slot="sidebar-menu-badge"
     data-sidebar="menu-badge"
     className={cn(
       'pointer-events-none absolute top-1/2 right-1 flex h-5 min-w-5 -translate-y-1/2 items-center justify-center rounded-md px-1 text-xs font-medium text-sidebar-foreground tabular-nums select-none group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground peer-data-active/menu-button:text-sidebar-accent-foreground',
       className,
+      classProp,
     )}
     {...props}
   />
 )
 
 /** Submenú bajo un elemento, con una línea a la izquierda; se oculta con la columna plegada. */
-export const SidebarMenuSub = ({ className, ...props }: ComponentProps<'ul'>) => (
+export const SidebarMenuSub = ({ className, class: classProp, ...props }: ComponentProps<'ul'>) => (
   <ul
     data-slot="sidebar-menu-sub"
     data-sidebar="menu-sub"
     className={cn(
       'mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l border-separator px-2.5 py-0.5 group-data-[collapsible=icon]:hidden',
       className,
+      classProp,
     )}
     {...props}
   />
 )
 
 /** Un elemento del submenú. */
-export const SidebarMenuSubItem = ({ className, ...props }: ComponentProps<'li'>) => (
+export const SidebarMenuSubItem = ({ className, class: classProp, ...props }: ComponentProps<'li'>) => (
   <li
     data-slot="sidebar-menu-sub-item"
     data-sidebar="menu-sub-item"
-    className={cn('group/menu-sub-item relative', className)}
+    className={cn('group/menu-sub-item relative', className, classProp)}
     {...props}
   />
 )
@@ -490,6 +500,7 @@ export const SidebarMenuSubButton = ({
   size = 'md',
   isActive = false,
   className,
+  class: classProp,
   ...props
 }: SidebarMenuSubButtonProps) =>
   useRender({
@@ -498,7 +509,7 @@ export const SidebarMenuSubButton = ({
       {
         className: cn(
           'flex h-9 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-md px-2 text-sidebar-foreground ring-sidebar-ring outline-hidden group-data-[collapsible=icon]:hidden hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-[size=md]:text-sm data-[size=sm]:text-xs md:h-7 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0',
-          className as string,
+          className as string, classProp,
         ),
       },
       props,

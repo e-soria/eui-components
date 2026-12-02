@@ -24,6 +24,7 @@ export const TextField = ({
   icon,
   id,
   className,
+  class: classProp,
   required,
   hideRequiredHint,
   'aria-describedby': describedByProp,
@@ -50,7 +51,7 @@ export const TextField = ({
           required={required}
           aria-invalid={!!error}
           aria-describedby={describedBy || undefined}
-          className={cn(icon && 'pl-9', className)}
+          className={cn(icon && 'pl-9', className, classProp)}
           {...inputProps}
         />
       </div>
