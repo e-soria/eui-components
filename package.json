@@ -4,7 +4,10 @@
   "description": "EUI: componentes de React que se copian al proyecto con una CLI.",
   "type": "module",
   "scripts": {
-    "test": "node --test \"bin/**/*.test.mjs\""
+    "test": "npm run test:cli && npm run test:preact",
+    "test:cli": "node --test \"bin/**/*.test.mjs\"",
+    "test:preact": "vitest run",
+    "typecheck": "tsc --noEmit"
   },
   "bin": {
     "eui": "bin/eui.mjs"
@@ -16,5 +19,23 @@
   "engines": {
     "node": ">=21"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@testing-library/preact": "^3.2.6",
+    "@zag-js/core": "^1.49.0",
+    "@zag-js/store": "^1.49.0",
+    "@zag-js/switch": "^1.49.0",
+    "@zag-js/types": "^1.49.0",
+    "@zag-js/utils": "^1.49.0",
+    "axe-core": "^4.14.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "jsdom": "^31.0.1",
+    "lucide-preact": "^1.86.0",
+    "preact": "^11.2.0",
+    "preact-render-to-string": "^6.8.3",
+    "tailwind-merge": "^3.7.3",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
 }
