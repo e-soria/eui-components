@@ -85,11 +85,17 @@ export const TooltipTrigger = ({ render, ...props }: TooltipTriggerProps) => {
   return useRender({
     defaultTagName: 'button',
     render,
-    props: mergeProps<Record<string, any>>(render ? {} : { type: 'button' }, api.getTriggerProps(), props, {
-      'data-slot': 'tooltip-trigger',
-      // Estado de base-ui que pueden leer las clases.
-      'data-popup-open': api.open ? '' : undefined,
-    }),
+    // `data-slot` va antes de las props, como en React: quien lo envuelve (SidebarMenuButton) pone el suyo.
+    props: mergeProps<Record<string, any>>(
+      render ? {} : { type: 'button' },
+      { 'data-slot': 'tooltip-trigger' },
+      api.getTriggerProps(),
+      props,
+      {
+        // Estado de base-ui que pueden leer las clases.
+        'data-popup-open': api.open ? '' : undefined,
+      },
+    ),
   })
 }
 
