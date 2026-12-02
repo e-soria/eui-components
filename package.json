@@ -30,6 +30,7 @@
     "@zag-js/store": "^1.49.0",
     "@zag-js/switch": "^1.49.0",
     "@zag-js/toggle-group": "^1.49.0",
+    "@zag-js/tooltip": "^1.49.0",
     "@zag-js/types": "^1.49.0",
     "@zag-js/utils": "^1.49.0",
     "axe-core": "^4.14.1",

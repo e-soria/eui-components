@@ -62,7 +62,7 @@ test('preact: list oculta lo compartido y la infraestructura, y add de un compon
   const { stdout } = eui(dir, 'list')
   assert.doesNotMatch(stdout, /^(utils|zag):/m)
   assert.doesNotMatch(stdout, /\bcn\b/)
-  assert.match(stdout, /^buttons: Button, PanelButton$/m)
+  assert.match(stdout, /^buttons: Button, IconButton, PanelButton$/m)
   const r = eui(dir, 'add', 'app-sheet')
   assert.equal(r.status, 1)
   assert.match(r.stderr, /No existe el componente «app-sheet» en EUI para preact/)
