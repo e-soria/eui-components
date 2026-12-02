@@ -151,3 +151,42 @@ test('normalizeProps: onChange y onInput juntos se llaman los dos', () => {
   expect(a).toHaveBeenCalledWith('e')
   expect(b).toHaveBeenCalledWith('e')
 })
+
+// Preact corre useEffect después del siguiente frame; React (tras un evento) antes de pintar. Las máquinas
+// reaccionan a sus props (`watch` → `track`) y sus efectos usan `raf`: si `track` llega tarde, un diálogo
+// controlado o una presencia abren después de que Zag ya buscó el contenido (foco inicial perdido).
+test('useTrack reacciona a un cambio de prop antes del siguiente frame', async () => {
+  const { useTrack } = await import('../../../registry/preact/zag/track')
+  const log: string[] = []
+  let setValue: (value: number) => void = () => {}
+  function Tracked() {
+    const [value, set] = useState(0)
+    setValue = set
+    useTrack([() => value], () => {
+      log.push(`track ${value}`)
+    })
+    return null
+  }
+  render(<Tracked />)
+  // Fuera de act, como cuando la máquina actualiza estado en un microtask.
+  setValue(1)
+  await new Promise<void>((resolve) =>
+    requestAnimationFrame(() => {
+      log.push('frame')
+      resolve()
+    }),
+  )
+  expect(log).toEqual(['track 1', 'frame'])
+})
+
+test('usePresence: presente en el mismo render en que llega present', async () => {
+  const { usePresence } = await import('../../../registry/preact/zag')
+  const seen: boolean[] = []
+  function Present({ present }: { present: boolean }) {
+    seen.push(usePresence({ present }).present)
+    return null
+  }
+  const { rerender } = render(<Present present={false} />)
+  rerender(<Present present />)
+  expect(seen[1]).toBe(true)
+})
