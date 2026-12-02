@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "description": "EUI: componentes de React que se copian al proyecto con una CLI.",
   "type": "module",
+  "scripts": {
+    "test": "node --test \"bin/**/*.test.mjs\""
+  },
   "bin": {
     "eui": "bin/eui.mjs"
   },
