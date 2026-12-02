@@ -7,7 +7,10 @@ import { CheckIcon } from 'lucide-preact'
 import { cn } from '../utils/cn'
 import { mergeProps, normalizeProps, useMachine } from '../zag'
 
-type CheckboxProps = Omit<ComponentProps<'span'>, 'onChange' | 'id'> & {
+type CheckboxProps = Omit<
+  ComponentProps<'span'>,
+  'onChange' | 'id' | 'aria-invalid' | 'aria-label' | 'aria-labelledby' | 'aria-describedby' | 'aria-busy'
+> & {
   id?: string
   checked?: boolean
   defaultChecked?: boolean
