@@ -33,3 +33,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 | `SelectGroup`, `SelectLabel`, `SelectSeparator` | Grupos de opciones con título y separador. |
 
 El label va aparte, con [FieldLabel](FieldLabel.md) apuntando al `id` del trigger, y el error con [FieldFooter](FieldFooter.md).
+
+## Preact
+- **Opciones:** Zag necesita la lista al crear la máquina, y el contenido cerrado no está montado. `Select` acepta `items` (`{ value, label, disabled? }[]` o `Record<value, label>`); sin ella, recorre sus hijos y recoge cada `SelectItem` (el label es su texto). El recorrido no entra en componentes propios: si los `SelectItem` salen de un componente del proyecto, hay que pasar `items`. Por lo mismo, el `id` de `SelectTrigger` y la posición de `SelectContent` (`side`, `align`, `sideOffset`, `alignOffset`) se leen solo si están escritos en el JSX de `Select`. [SelectField](SelectField.md) ya pasa `items`.
+- `onValueChange` recibe un solo valor (`string` o `null`), como en base-ui.
+- `alignItemWithTrigger` se acepta y se ignora: Zag no lo tiene, así que la lista se coloca según `side` y `align`.
+- La lista no tiene las flechas de scroll de base-ui: se desplaza con la rueda, el dedo o el teclado.
+- La opción activa se marca con `data-highlighted`: el foco no pasa a la opción (`aria-activedescendant`).
+- El `<select>` nativo oculto para formularios solo se pinta con `name` o `required`.
+- `SelectSeparator` lleva `aria-hidden`: un listbox solo admite opciones y grupos.
+- `onOpenChange` recibe solo `(open)`: sin `eventDetails` de base-ui.

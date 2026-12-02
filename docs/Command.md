@@ -41,3 +41,9 @@ El atajo de teclado lo pone quien la usa: un `keydown` en `window` que abra el d
 - `CommandDialog`: el diálogo. `title` (y `description`, opcional) lo nombran para el lector de pantalla sin verse; `open`, `defaultOpen` y `onOpenChange` como en `Dialog`.
 
 Una opción mide 44 px en mobile y 36 px desde `lg`, como las de `Menu`, y se resalta con el mismo `highlight`.
+
+## Preact
+- Va sobre el `combobox` de Zag en línea y siempre abierto: no se cierra al elegir ni guarda lo elegido.
+- `Command` acepta `items`, `itemToStringValue`, `filter` (por defecto «contiene», sin mayúsculas ni acentos, como base-ui), `value` / `defaultValue` / `onValueChange` (lo escrito en el buscador), `autoHighlight` y `loopFocus` (sí por defecto); no el resto de props del `Autocomplete` de base-ui.
+- El `value` de cada `CommandItem` tiene que ser una de las opciones de `items`; si no, lanza un error.
+- Escape y el clic fuera los recibe el diálogo o la hoja que lo contiene.

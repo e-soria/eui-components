@@ -24,3 +24,7 @@ import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@/components/
 | `Collapsible` | Estado (`open`, `onOpenChange`, `defaultOpen`); marca el grupo `collapsible`. |
 | `CollapsibleTrigger` | Lo que abre y cierra (un `<button>`; acepta `render`). |
 | `CollapsiblePanel` | El contenido plegable, con la animación de alto. |
+
+## Preact
+- `onOpenChange(open, details)`: `details` llega como `{}`.
+- El panel se oculta (`hidden`) cuando terminan sus transiciones y marca `data-starting-style` / `data-ending-style`, como base-ui.

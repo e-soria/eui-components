@@ -25,3 +25,6 @@ import { Fieldset } from "@/components/eui/inputs/Fieldset";
 | `disabled` | `boolean` | `false` | Deshabilita todo el grupo. |
 | `className` | `string` | — | Clases extra del `<fieldset>`. |
 | `legendClassName` | `string` | — | Clases extra de la leyenda. |
+
+## Preact
+Es un `<fieldset>` y un `<legend>` nativos, con las props de un `<fieldset>`; `disabled` es el nativo.

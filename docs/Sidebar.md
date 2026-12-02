@@ -67,3 +67,6 @@ Dentro de la columna, `group-data-[collapsible=icon]:` ajusta lo que cambia al p
 Usa los tokens `sidebar` (fondo), `sidebar-foreground` (texto), `sidebar-accent` y `sidebar-accent-foreground` (el elemento bajo el mouse y el actual) y `sidebar-ring` (foco), definidos en `theme.css`.
 
 No incluye, por no usarlos ningún proyecto todavía, las piezas de shadcn `SidebarRail`, `SidebarInput`, `SidebarSeparator`, `SidebarGroupAction`, `SidebarMenuAction` ni `SidebarMenuSkeleton`.
+
+## Preact
+Los anchos van en clases de `SidebarProvider` (`[--sidebar-width:16rem] [--sidebar-width-icon:3.25rem]`; en la hoja de mobile, `18rem`) y no en `style`, que la CSP estricta bloquea en el HTML del servidor. Para cambiarlos, una clase en `SidebarProvider`: `className="[--sidebar-width:20rem]"`.

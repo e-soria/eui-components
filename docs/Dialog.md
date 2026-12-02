@@ -29,3 +29,9 @@ En las páginas no se usa directo: los diálogos se arman con [AppDialog](AppDia
 - `DialogTrigger`: lo abre al tocarlo (diálogos no controlados).
 - `DialogContent`: la tarjeta; `className` para el ancho (`sm:max-w-*`) y el relleno, `initialFocus` y el resto de props del popup de base-ui.
 - `DialogTitle`, `DialogDescription`: título (nombre accesible) y descripción.
+
+## Preact
+- `onOpenChange(open, details)`: Zag no da la razón del cambio, así que `details` llega como `{}` y no se puede cancelar un cierre.
+- `actionsRef` solo tiene `close()`.
+- `initialFocus` (en el contenido): un ref, una función que devuelve el elemento, `true` (el primer enfocable) o `false` (el propio panel, que el modal necesita para atrapar el foco).
+- La raíz acepta también `modal` (sí por defecto) y `role` (`dialog` o `alertdialog`; sin `initialFocus`, el `alertdialog` enfoca su botón de cierre).

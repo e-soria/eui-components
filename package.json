@@ -1,8 +1,14 @@
 {
   "name": "eui-components",
   "version": "0.1.0",
-  "description": "EUI: componentes de React que se copian al proyecto con una CLI.",
+  "description": "EUI: componentes de React y Preact que se copian al proyecto con una CLI.",
   "type": "module",
+  "scripts": {
+    "test": "npm run test:cli && npm run test:preact",
+    "test:cli": "node --test \"bin/**/*.test.mjs\"",
+    "test:preact": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
   "bin": {
     "eui": "bin/eui.mjs"
   },
@@ -13,5 +19,35 @@
   "engines": {
     "node": ">=21"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@testing-library/preact": "^3.2.6",
+    "@zag-js/checkbox": "^1.49.0",
+    "@zag-js/collapsible": "^1.49.0",
+    "@zag-js/combobox": "^1.49.0",
+    "@zag-js/core": "^1.49.0",
+    "@zag-js/dialog": "^1.49.0",
+    "@zag-js/menu": "^1.49.0",
+    "@zag-js/presence": "^1.49.0",
+    "@zag-js/select": "^1.49.0",
+    "@zag-js/store": "^1.49.0",
+    "@zag-js/switch": "^1.49.0",
+    "@zag-js/tabs": "^1.49.0",
+    "@zag-js/toast": "^1.49.0",
+    "@zag-js/toggle-group": "^1.49.0",
+    "@zag-js/tooltip": "^1.49.0",
+    "@zag-js/types": "^1.49.0",
+    "@zag-js/utils": "^1.49.0",
+    "axe-core": "^4.14.1",
+    "chart.js": "^4.6.2",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "jsdom": "^31.0.1",
+    "lucide-preact": "^1.86.0",
+    "preact": "^11.2.0",
+    "preact-render-to-string": "^6.8.3",
+    "tailwind-merge": "^3.7.3",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
 }

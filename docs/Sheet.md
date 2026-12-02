@@ -31,3 +31,9 @@ import { Sheet, SheetBody, SheetContent, SheetFooter, SheetHeader, SheetTitle } 
 Partes: `Sheet` (raíz), `SheetTrigger`, `SheetClose`, `SheetContent` (panel y fondo), `SheetHeader`, `SheetTitle`, `SheetDescription`, `SheetBody` (cuerpo con scroll) y `SheetFooter`. El panel lleva `data-side` para ajustar por lado desde afuera.
 
 Mejora para llevar a CongreDocs: `border-border` en la base del panel, para que el borde no tome el color del texto en un proyecto sin color de borde por defecto.
+
+## Preact
+- `onOpenChange(open, details)`: Zag no da la razón del cambio, así que `details` llega como `{}` y no se puede cancelar un cierre.
+- `actionsRef` solo tiene `close()`.
+- `initialFocus` (en el contenido): un ref, una función que devuelve el elemento, `true` (el primer enfocable) o `false` (el propio panel, que el modal necesita para atrapar el foco).
+- La entrada y la salida las anima EUI con `data-starting-style` / `data-ending-style`, como base-ui: la hoja se desmonta cuando terminan sus transiciones.

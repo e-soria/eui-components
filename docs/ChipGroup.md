@@ -29,3 +29,6 @@ import { Chip, ChipGroup } from "@/components/eui/inputs/ChipGroup";
 - `value`, `label`.
 - `count`: cantidad opcional a la derecha.
 - `tone`: `neutral` (default), `primary`, `green`, `lime`, `blue`, `purple`, `violet`, `orange`, `teal`, `amber` o `destructive`. Sin elegir, solo el punto lleva el color; elegido, también el borde, el fondo y el texto.
+
+## Preact
+Va sobre el `toggle-group` de Zag en modo múltiple: así cada `Chip` es un `<button>` con `aria-pressed` dentro de un `role="group"`, como en base-ui (en modo simple Zag pinta `radiogroup`). La exclusión la hace `ChipGroup`: `onValueChange` recibe solo el chip recién tocado, y tocar el elegido no lo llama.

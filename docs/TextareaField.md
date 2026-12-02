@@ -25,3 +25,6 @@ import { TextareaField } from "@/components/eui/inputs/TextareaField";
 | `hideRequiredHint` | `boolean` | `false` | Oculta el sufijo del label. |
 
 Acepta además las props de un `<textarea>`.
+
+## Preact
+Las props del campo pasan al input. Los cambios de texto se escuchan con `onInput`, que corre en cada tecla. `onChange` es el evento `change` nativo del DOM: en Preact solo corre al confirmar el valor (al salir del campo), no en cada tecla como el `onChange` de React.

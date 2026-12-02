@@ -34,3 +34,19 @@ const config = { responseTime: { label: "Respuesta (ms)", color: "var(--brand)" 
 
 ## Dependencia
 Necesita `recharts` (versión fija en `package.json`). Al llevar EUI a otro proyecto, instalarlo solo si se usa `Chart`.
+
+## Preact
+En Preact no hay recharts: `Chart` usa [Chart.js](https://www.chartjs.org) (`chart.js`) y el gráfico se describe con props en lugar de con componentes hijos.
+
+```tsx
+import { ChartContainer, type ChartConfig } from "@/components/eui/charts/Chart";
+
+const config = { responseTime: { label: "Respuesta (ms)", color: "var(--brand)" } } satisfies ChartConfig;
+
+<ChartContainer config={config} type="area" data={samples} xKey="hour" className="h-48 w-full" aria-label="Tiempo de respuesta por hora" role="img" />
+```
+
+- `ChartContainer`: las de un `div` más `config`, `type` (`line` | `area` | `bar` | `pie` | `doughnut`), `data` (filas), `xKey` (categoría o porción), `series` (por defecto, las claves de `config`), `stacked`, `tooltip` (`false` o props de `ChartTooltipContent`; activo por defecto), `legend` (`true` o props de `ChartLegendContent`; oculta por defecto), `options` (opciones de Chart.js que se combinan encima de las de EUI) e `initialDimension`.
+- `ChartTooltipContent` y `ChartLegendContent` tienen las mismas props que en React y se pueden usar sueltos pasando `config`. El tooltip es HTML con el aspecto de EUI, no el del canvas.
+- No existen `ChartTooltip`, `ChartLegend` ni `ChartStyle`: los dos primeros eran de recharts y el tercero escribía un `<style>` en línea que una CSP estricta bloquea. Los colores `--color-<serie>` se ponen en el contenedor desde el cliente y siguen el tema (`.dark`) al cambiar.
+- En el servidor solo se pinta el contenedor con su `canvas` vacío; el gráfico se dibuja al hidratar. El alto lo reserva `aspect-video` o el `className`.
