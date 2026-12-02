@@ -23,8 +23,10 @@
   "devDependencies": {
     "@testing-library/preact": "^3.2.6",
     "@zag-js/checkbox": "^1.49.0",
+    "@zag-js/combobox": "^1.49.0",
     "@zag-js/core": "^1.49.0",
     "@zag-js/dialog": "^1.49.0",
+    "@zag-js/menu": "^1.49.0",
     "@zag-js/presence": "^1.49.0",
     "@zag-js/select": "^1.49.0",
     "@zag-js/store": "^1.49.0",
