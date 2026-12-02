@@ -15,6 +15,8 @@ const CONFIG_FILE = join(PROJECT_ROOT, 'eui.json')
 const PROJECT_OWNED_FILES = new Set(['theme.css'])
 // Archivos base que necesita cualquier componente.
 const BASE_FILES = ['utils/cn.ts', 'theme.css']
+// Carpetas de infraestructura (helpers, adaptador de Zag): se copian como dependencias, pero «list» no las muestra.
+const INTERNAL_FOLDERS = ['utils', 'zag']
 
 /** Lee eui.json del proyecto; sin fichero, ruta por defecto y react. */
 const readConfig = () => parseConfig(existsSync(CONFIG_FILE) ? readFileSync(CONFIG_FILE, 'utf8') : null)
@@ -124,7 +126,12 @@ const runAdd = (requestedNames, options) => {
 const runList = () => {
   const registry = registryFor(readConfig())
   const filesByFolder = Object.groupBy(
-    registry.files.filter((libraryPath) => SOURCE_EXTENSIONS.includes(extname(libraryPath))),
+    registry.files.filter(
+      (libraryPath) =>
+        SOURCE_EXTENSIONS.includes(extname(libraryPath)) &&
+        !registry.isShared(libraryPath) &&
+        !INTERNAL_FOLDERS.includes(libraryPath.split('/')[0]),
+    ),
     (libraryPath) => dirname(libraryPath),
   )
   const folders = Object.entries(filesByFolder).sort(([folderA], [folderB]) => folderA.localeCompare(folderB))

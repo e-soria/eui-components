@@ -56,13 +56,25 @@ test('add en react copia el componente con sus dependencias internas', () => {
   assert.ok(existsSync(join(dir, 'src/components/eui/overlays/Sheet.tsx')))
 })
 
-test('preact: list solo muestra lo compartido y add de un componente de react falla', () => {
+test('preact: list oculta lo compartido y la infraestructura, y add de un componente de react falla', () => {
   const dir = proyecto()
   eui(dir, 'init', '--framework', 'preact')
-  assert.equal(eui(dir, 'list').stdout, 'utils: cn\n')
+  const { stdout } = eui(dir, 'list')
+  assert.doesNotMatch(stdout, /^(utils|zag):/m)
+  assert.doesNotMatch(stdout, /\bcn\b/)
   const r = eui(dir, 'add', 'button')
   assert.equal(r.status, 1)
   assert.match(r.stderr, /No existe el componente «button» en EUI para preact/)
+})
+
+test('react: list no muestra utils: cn, pero add --all sigue copiando utils/cn.ts', () => {
+  const dir = proyecto()
+  eui(dir, 'init')
+  const { stdout } = eui(dir, 'list')
+  assert.match(stdout, /^buttons: .*\bButton\b/m)
+  assert.doesNotMatch(stdout, /^utils:/m)
+  assert.equal(eui(dir, 'add', '--all').status, 0)
+  assert.ok(existsSync(join(dir, 'src/components/eui/utils/cn.ts')))
 })
 
 test('--framework sin valor falla', () => {

@@ -32,9 +32,11 @@ export function createRegistry(registryRoot, framework) {
       sources.set(libraryPath, join(folderRoot, libraryPath))
     }
   }
+  const sharedPaths = new Set(listFiles(join(registryRoot, 'shared')))
   return {
     framework,
     files: [...sources.keys()],
+    isShared: (libraryPath) => sharedPaths.has(libraryPath),
     sourcePathOf: (libraryPath) => sources.get(libraryPath),
     read: (libraryPath) => readFileSync(sources.get(libraryPath), 'utf8'),
   }

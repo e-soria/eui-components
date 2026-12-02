@@ -33,6 +33,12 @@ test('preact no ve los componentes de react', () => {
   assert.deepEqual(reg.files.sort(), ['buttons/Button.tsx', 'theme.css', 'utils/cn.ts'])
 })
 
+test('isShared distingue shared de framework', () => {
+  const reg = createRegistry(fakeRegistry(), 'react')
+  assert.equal(reg.isShared('utils/cn.ts'), true)
+  assert.equal(reg.isShared('buttons/Button.tsx'), false)
+})
+
 test('framework desconocido', () => assert.throws(() => createRegistry(fakeRegistry(), 'vue'), /Framework «vue» no soportado/))
 
 test('dependencias de react: archivos internos y paquetes, sin react ni comentarios', () => {
