@@ -13,7 +13,9 @@ import {
   useDialogContext,
   useDialogPart,
   useDialogRoot,
+  useInitialFocus,
   type DialogProps,
+  type InitialFocus,
   type TriggerProps,
 } from '../utils/dialogRoot'
 import { useRender } from '../utils/useRender'
@@ -131,6 +133,7 @@ type SheetContentProps = ComponentProps<'div'> &
   VariantProps<typeof sheetVariants> & {
     showCloseButton?: boolean
     closeLabel?: string
+    initialFocus?: InitialFocus
   }
 
 /** Panel con fondo oscurecido; `data-side` permite ajustar por lado desde afuera. */
@@ -140,9 +143,11 @@ export const SheetContent = ({
   side = 'right',
   showCloseButton = true,
   closeLabel = 'Cerrar',
+  initialFocus,
   ...props
 }: SheetContentProps) => {
   const context = useDialogContext('SheetContent')
+  useInitialFocus(context, initialFocus)
   const { api } = context
   const transition = useTransitionStatus(api.open)
   if (!transition.mounted) return null

@@ -9,7 +9,9 @@ import {
   useDialogContext,
   useDialogPart,
   useDialogRoot,
+  useInitialFocus,
   type DialogProps,
+  type InitialFocus,
   type TriggerProps,
 } from '../utils/dialogRoot'
 import { mergeProps, Portal, usePresence } from '../zag'
@@ -23,8 +25,14 @@ export const Dialog = ({ children, ...props }: DialogProps) => {
 export const DialogTrigger = (props: TriggerProps) => <DialogTriggerPart dataSlot="dialog-trigger" {...props} />
 
 /** Tarjeta centrada con fondo oscurecido y sin ✕: se cierra con sus botones, Esc o tocando afuera. */
-export const DialogContent = ({ className, children, ...props }: ComponentProps<'div'>) => {
+export const DialogContent = ({
+  className,
+  children,
+  initialFocus,
+  ...props
+}: ComponentProps<'div'> & { initialFocus?: InitialFocus }) => {
   const context = useDialogContext('DialogContent')
+  useInitialFocus(context, initialFocus)
   const { api } = context
   const presence = usePresence({ present: api.open })
   if (!presence.present) return null

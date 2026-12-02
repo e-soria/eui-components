@@ -19,6 +19,25 @@ export type DialogContextValue = {
   /** Partes pintadas: el contenido solo apunta con aria-* a las que existen. */
   parts: { title: boolean; description: boolean }
   register: (part: 'title' | 'description') => () => void
+  /** El contenido deja aquí su `initialFocus`; la máquina lo lee al abrir. */
+  initialFocusRef: { current: InitialFocus | undefined }
+}
+
+/**
+ * `initialFocus` de base-ui en el contenido: un ref o una función que da el elemento. En Zag es una prop de
+ * la máquina (`initialFocusEl`), así que el contenido lo registra en el contexto.
+ * `false` (base-ui: no enfocar un campo): el foco va al propio panel, que el modal necesita para atrapar el foco.
+ */
+export type InitialFocus =
+  | boolean
+  | { current: HTMLElement | null }
+  | (() => HTMLElement | null | undefined)
+
+const resolveInitialFocus = (initialFocus: InitialFocus | undefined, content: () => HTMLElement | null) => {
+  if (initialFocus === undefined || initialFocus === true) return null
+  if (initialFocus === false) return content()
+  if (typeof initialFocus === 'function') return initialFocus() ?? null
+  return initialFocus.current
 }
 
 export const DialogContext = createContext<DialogContextValue | null>(null)
@@ -41,9 +60,20 @@ export const useDialogRoot = ({
   const backClosableProps = useDialogRootCloseOnBack({ open, defaultOpen, onOpenChange, actionsRef }, () =>
     apiRef.current?.setOpen(false),
   )
+  const initialFocusRef = useRef<InitialFocus | undefined>(undefined)
   const service = useMachine(dialog.machine, {
     id: useId(),
     ...machineProps,
+    initialFocusEl: () => {
+      const byId = (props: unknown) => document.getElementById((props as { id: string }).id)
+      const current = apiRef.current
+      if (!current) return null
+      // Sin `initialFocus`, lo de Zag: el alertdialog enfoca su botón de cierre; si no, el primer enfocable.
+      if (initialFocusRef.current === undefined && machineProps.role === 'alertdialog') {
+        return byId(current.getCloseTriggerProps())
+      }
+      return resolveInitialFocus(initialFocusRef.current, () => byId(current.getContentProps()))
+    },
     open,
     defaultOpen,
     onOpenChange: ({ open: next }) => backClosableProps.onOpenChange?.(next, {}),
@@ -56,7 +86,12 @@ export const useDialogRoot = ({
     setParts((current) => ({ ...current, [part]: true }))
     return () => setParts((current) => ({ ...current, [part]: false }))
   }
-  return { api, parts, register }
+  return { api, parts, register, initialFocusRef }
+}
+
+/** El contenido registra su `initialFocus` en cada render. */
+export const useInitialFocus = (context: DialogContextValue, initialFocus: InitialFocus | undefined) => {
+  context.initialFocusRef.current = initialFocus
 }
 
 /** Registra una parte (título o descripción) mientras está montada. */
