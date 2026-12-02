@@ -65,6 +65,7 @@ La versión Preact cambia la base del comportamiento, no la API: cada primitiva 
 | `checkbox` | `@zag-js/checkbox` |
 | `toggle-group` / `toggle` (ChipGroup) | `@zag-js/toggle-group` |
 | `collapsible` | `@zag-js/collapsible` |
+| `tabs` | `@zag-js/tabs` |
 | `progress` | `<div role="progressbar">` nativo con su ARIA |
 | `autocomplete` (Command) | `@zag-js/combobox`, en línea y siempre abierto |
 | `toolbar` (ActionBar) | Implementación propia del patrón toolbar de WAI-ARIA (Zag no lo tiene) |
@@ -128,6 +129,7 @@ Para la CSP estricta, el HTML del servidor no lleva atributos `style`: los popup
 - [Chart](Chart.md) — gráficos de shadcn sobre recharts, con colores y etiquetas por `ChartConfig`.
 - [Breadcrumb](Breadcrumb.md) — ruta de la pantalla actual, con los pasos anteriores como enlaces; el de shadcn con la misma API.
 - [TabNav](TabNav.md) — barra de pestañas hechas de enlaces, para pestañas que son páginas o URLs.
+- [Tabs](Tabs.md) — pestañas del cliente que cambian un estado local; el de shadcn con la misma API.
 - [Pagination](Pagination.md) — números de página con flechas, hechos de enlaces; el de shadcn con la misma API.
 - [IdPrefix](IdPrefix.md) — solo Preact: prefijo de ids para una página con varias islas.
 
