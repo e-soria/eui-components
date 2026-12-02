@@ -9,7 +9,9 @@
     "noEmit": true,
     "skipLibCheck": true,
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "types": ["vitest/globals"]
+    "types": ["vitest/globals"],
+    // Como la CLI: shared/ y preact/ forman un solo árbol (`../utils/cn` resuelve a shared/).
+    "rootDirs": ["registry/preact", "registry/shared"]
   },
-  "include": ["registry/preact", "tests/preact", "vitest.config.ts"]
+  "include": ["registry/preact", "registry/shared/utils", "tests/preact", "vitest.config.ts"]
 }

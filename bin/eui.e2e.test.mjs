@@ -62,9 +62,10 @@ test('preact: list oculta lo compartido y la infraestructura, y add de un compon
   const { stdout } = eui(dir, 'list')
   assert.doesNotMatch(stdout, /^(utils|zag):/m)
   assert.doesNotMatch(stdout, /\bcn\b/)
-  const r = eui(dir, 'add', 'button')
+  assert.match(stdout, /^buttons: Button, PanelButton$/m)
+  const r = eui(dir, 'add', 'app-sheet')
   assert.equal(r.status, 1)
-  assert.match(r.stderr, /No existe el componente «button» en EUI para preact/)
+  assert.match(r.stderr, /No existe el componente «app-sheet» en EUI para preact/)
 })
 
 test('react: list no muestra utils: cn, pero add --all sigue copiando utils/cn.ts', () => {
