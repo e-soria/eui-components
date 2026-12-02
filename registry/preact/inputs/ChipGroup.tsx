@@ -1,11 +1,12 @@
 import { createContext, type ComponentChildren } from 'preact'
-import { useContext, useId } from 'preact/hooks'
+import { useContext } from 'preact/hooks'
 
 import * as toggleGroup from '@zag-js/toggle-group'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '../utils/cn'
 import { mergeProps, normalizeProps, useMachine } from '../zag'
+import { useStableId } from '../utils/useStableId'
 
 const ChipGroupContext = createContext<toggleGroup.Api | null>(null)
 
@@ -29,7 +30,7 @@ export const ChipGroup = ({
   // Zag en modo múltiple: da role="group" y aria-pressed, como el ToggleGroup de base-ui
   // (en modo simple Zag pinta radiogroup/radio). La exclusión la hace este callback.
   const service = useMachine(toggleGroup.machine, {
-    id: useId(),
+    id: useStableId(),
     multiple: true,
     value: value ? [value] : [],
     onValueChange: ({ value: next }) => {

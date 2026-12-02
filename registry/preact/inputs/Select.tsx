@@ -1,11 +1,12 @@
 import { createContext, toChildArray, type ComponentChildren, type ComponentProps, type VNode } from 'preact'
-import { useContext, useId, useMemo } from 'preact/hooks'
+import { useContext, useMemo } from 'preact/hooks'
 
 import * as select from '@zag-js/select'
 import { CheckIcon, ChevronDownIcon } from 'lucide-preact'
 
 import { cn } from '../utils/cn'
 import { mergeProps, normalizeProps, Portal, useMachine, type PropTypes } from '../zag'
+import { useStableId } from '../utils/useStableId'
 
 type SelectItemData = { value: string; label: string; disabled?: boolean }
 
@@ -104,7 +105,7 @@ export const Select = ({
   const zagSide = SIDES[side] ?? side
 
   const service = useMachine(select.machine, {
-    id: useId(),
+    id: useStableId(),
     ids: found.triggerId ? { trigger: found.triggerId } : undefined,
     collection,
     value: value === undefined ? undefined : value == null ? [] : [value],
@@ -152,7 +153,7 @@ export const Select = ({
 
 export const SelectGroup = ({ className, ...props }: ComponentProps<'div'>) => {
   const api = useSelect('SelectGroup')
-  const id = useId()
+  const id = useStableId()
   return (
     <SelectGroupContext.Provider value={id}>
       <div

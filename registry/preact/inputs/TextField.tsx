@@ -1,10 +1,10 @@
 import type { ComponentChildren, ComponentProps } from 'preact'
-import { useId } from 'preact/hooks'
 
 import { cn } from '../utils/cn'
 import { FieldFooter } from './FieldFooter'
 import { FieldLabel } from './FieldLabel'
 import { Input } from './Input'
+import { useStableId } from '../utils/useStableId'
 
 type TextFieldProps = Omit<ComponentProps<typeof Input>, 'id' | 'required'> & {
   id?: string
@@ -29,7 +29,7 @@ export const TextField = ({
   'aria-describedby': describedByProp,
   ...inputProps
 }: TextFieldProps) => {
-  const generatedId = useId()
+  const generatedId = useStableId()
   const inputId = id ?? generatedId
   const footerId = `${inputId}-footer`
   const describedBy = [describedByProp, error || hint ? footerId : null].filter(Boolean).join(' ')

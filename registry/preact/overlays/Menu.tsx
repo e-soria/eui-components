@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 import { createContext, type ComponentChildren, type ComponentProps, type VNode } from 'preact'
-import { useContext, useId, useState } from 'preact/hooks'
+import { useContext, useState } from 'preact/hooks'
 
 import * as menu from '@zag-js/menu'
 
@@ -8,6 +8,7 @@ import { cn } from '../utils/cn'
 import { useRender } from '../utils/useRender'
 import { mergeProps, normalizeProps, Portal, useMachine, usePresence, type PropTypes } from '../zag'
 import { useSafeLayoutEffect } from '../zag/use-layout-effect'
+import { useStableId } from '../utils/useStableId'
 
 type Side = 'top' | 'bottom' | 'left' | 'right' | 'inline-start' | 'inline-end'
 type Align = 'start' | 'center' | 'end'
@@ -49,7 +50,7 @@ export const Menu = ({ open, defaultOpen, onOpenChange, loop = true, children }:
   })
   const zagSide = SIDES[positioning.side] ?? positioning.side
   const service = useMachine(menu.machine, {
-    id: useId(),
+    id: useStableId(),
     open,
     defaultOpen,
     onOpenChange: ({ open: next }) => onOpenChange?.(next, {}),
@@ -174,7 +175,7 @@ const useItemProps = (
   slot: string,
 ) => {
   const { api } = useMenu(slot)
-  const generated = useId()
+  const generated = useStableId()
   const itemProps = api.getItemProps({
     value: value ?? generated,
     disabled,
@@ -215,7 +216,7 @@ const MenuGroupContext = createContext<MenuGroupContextValue | null>(null)
 /** Grupo de opciones con un título opcional (`MenuGroupLabel`). */
 export const MenuGroup = ({ className, ...props }: ComponentProps<'div'>) => {
   const { api } = useMenu('MenuGroup')
-  const id = useId()
+  const id = useStableId()
   const [hasLabel, setHasLabel] = useState(false)
   const registerLabel = () => {
     setHasLabel(true)

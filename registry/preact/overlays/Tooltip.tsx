@@ -1,5 +1,5 @@
 import { createContext, type ComponentChildren, type ComponentProps, type VNode } from 'preact'
-import { useContext, useId, useState } from 'preact/hooks'
+import { useContext, useState } from 'preact/hooks'
 
 import * as tooltip from '@zag-js/tooltip'
 
@@ -7,6 +7,7 @@ import { cn } from '../utils/cn'
 import { useRender } from '../utils/useRender'
 import { mergeProps, normalizeProps, Portal, useMachine, usePresence, type PropTypes } from '../zag'
 import { useSafeLayoutEffect } from '../zag/use-layout-effect'
+import { useStableId } from '../utils/useStableId'
 
 type Side = 'top' | 'bottom' | 'left' | 'right' | 'inline-start' | 'inline-end'
 type Align = 'start' | 'center' | 'end'
@@ -55,7 +56,7 @@ export const Tooltip = ({ open, defaultOpen, onOpenChange, disabled, delay = 600
   })
   const zagSide = SIDES[positioning.side] ?? positioning.side
   const service = useMachine(tooltip.machine, {
-    id: useId(),
+    id: useStableId(),
     open,
     defaultOpen,
     onOpenChange: ({ open: next }) => onOpenChange?.(next, {}),

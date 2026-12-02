@@ -1,5 +1,5 @@
 import type { TargetedKeyboardEvent } from 'preact'
-import { useId, useRef } from 'preact/hooks'
+import { useRef } from 'preact/hooks'
 
 import { cva, type VariantProps } from 'class-variance-authority'
 
@@ -7,6 +7,7 @@ import { Button } from '../buttons/Button'
 import { cn } from '../utils/cn'
 import { FieldFooter } from './FieldFooter'
 import { FieldLabel } from './FieldLabel'
+import { useStableId } from '../utils/useStableId'
 
 /** El tono fija `--segmented-tone`; `primary` y `amber` rellenan la opción elegida y `lime` la tiñe. */
 const segmentedControlVariants = cva('segmented-control group/segmented flex flex-col gap-3', {
@@ -58,8 +59,8 @@ export const SegmentedControl = <TValue extends string>({
   size = 'default',
   className,
 }: SegmentedControlProps<TValue>) => {
-  const labelId = useId()
-  const errorId = useId()
+  const labelId = useStableId()
+  const errorId = useStableId()
   const optionRefs = useRef<Array<HTMLButtonElement | null>>([])
   // Un solo tope de tabulación: la opción elegida, o la primera si no hay ninguna.
   const focusableIndex = Math.max(

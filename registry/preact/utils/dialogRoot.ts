@@ -1,5 +1,5 @@
 import { createContext, type ComponentChildren, type ComponentProps, type VNode } from 'preact'
-import { useContext, useId, useRef, useState } from 'preact/hooks'
+import { useContext, useRef, useState } from 'preact/hooks'
 
 import * as dialog from '@zag-js/dialog'
 
@@ -11,6 +11,7 @@ import {
 import { mergeProps, normalizeProps, useMachine, type PropTypes } from '../zag'
 import { useSafeLayoutEffect } from '../zag/use-layout-effect'
 import { useRender } from './useRender'
+import { useStableId } from './useStableId'
 
 // Lo común a Dialog y Sheet (las dos son un `dialog` de Zag): raíz, contexto, trigger y props de las partes.
 
@@ -62,7 +63,7 @@ export const useDialogRoot = ({
   )
   const initialFocusRef = useRef<InitialFocus | undefined>(undefined)
   const service = useMachine(dialog.machine, {
-    id: useId(),
+    id: useStableId(),
     ...machineProps,
     initialFocusEl: () => {
       const byId = (props: unknown) => document.getElementById((props as { id: string }).id)

@@ -1,11 +1,12 @@
 import type { ComponentProps } from 'preact'
-import { useId, useLayoutEffect, useRef } from 'preact/hooks'
+import { useLayoutEffect, useRef } from 'preact/hooks'
 
 import * as checkbox from '@zag-js/checkbox'
 import { CheckIcon } from 'lucide-preact'
 
 import { cn } from '../utils/cn'
 import { mergeProps, normalizeProps, useMachine } from '../zag'
+import { useStableId } from '../utils/useStableId'
 
 type CheckboxProps = Omit<
   ComponentProps<'span'>,
@@ -61,7 +62,7 @@ export const Checkbox = ({
 }: CheckboxProps) => {
   const invalid = ariaInvalid === true || ariaInvalid === 'true'
   const service = useMachine(checkbox.machine, {
-    id: useId(),
+    id: useStableId(),
     ids: id ? { hiddenInput: id } : undefined,
     checked: indeterminate ? 'indeterminate' : checked,
     defaultChecked,

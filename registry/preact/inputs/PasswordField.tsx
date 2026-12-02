@@ -1,5 +1,5 @@
 import type { ComponentChildren, ComponentProps } from 'preact'
-import { useId, useState } from 'preact/hooks'
+import { useState } from 'preact/hooks'
 
 import { Eye, EyeOff } from 'lucide-preact'
 
@@ -8,6 +8,7 @@ import { cn } from '../utils/cn'
 import { FieldFooter } from './FieldFooter'
 import { FieldLabel } from './FieldLabel'
 import { Input } from './Input'
+import { useStableId } from '../utils/useStableId'
 
 type PasswordFieldProps = Omit<ComponentProps<typeof Input>, 'type' | 'id' | 'required'> & {
   id?: string
@@ -35,7 +36,7 @@ export const PasswordField = ({
   ...inputProps
 }: PasswordFieldProps) => {
   const [isVisible, setIsVisible] = useState(false)
-  const generatedId = useId()
+  const generatedId = useStableId()
   const inputId = id ?? generatedId
   const footerId = `${inputId}-footer`
   const describedBy = [describedByProp, error || hint ? footerId : null].filter(Boolean).join(' ')

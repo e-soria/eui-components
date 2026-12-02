@@ -1,9 +1,10 @@
 import type { ComponentChildren } from 'preact'
-import { useId, useLayoutEffect, useRef, useState } from 'preact/hooks'
+import { useLayoutEffect, useRef, useState } from 'preact/hooks'
 
 import { cn } from '../utils/cn'
 import { FieldFooter } from './FieldFooter'
 import { FieldLabel } from './FieldLabel'
+import { useStableId } from '../utils/useStableId'
 
 export type ColorOption = {
   /** Color en hex (`#3b82f6`): es lo que viaja en el formulario. */
@@ -80,9 +81,9 @@ export const ColorField = ({
   hint,
   className,
 }: ColorFieldProps) => {
-  const labelId = useId()
-  const footerId = useId()
-  const generatedName = useId()
+  const labelId = useStableId()
+  const footerId = useStableId()
+  const generatedName = useStableId()
   const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue)
 
   const selectedValue = value ?? uncontrolledValue

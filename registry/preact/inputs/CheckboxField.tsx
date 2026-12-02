@@ -1,8 +1,8 @@
 import type { ComponentChildren } from 'preact'
-import { useId } from 'preact/hooks'
 
 import { cn } from '../utils/cn'
 import { Checkbox } from './Checkbox'
+import { useStableId } from '../utils/useStableId'
 
 type CheckboxFieldProps = {
   id?: string
@@ -32,7 +32,7 @@ export const CheckboxField = ({
   className,
   controlClassName,
 }: CheckboxFieldProps) => {
-  const generatedId = useId()
+  const generatedId = useStableId()
   const fieldId = id ?? generatedId
   const errorId = `${fieldId}-error`
 

@@ -1,10 +1,10 @@
 import type { ComponentChildren } from 'preact'
-import { useId } from 'preact/hooks'
 
 import { cn } from '../utils/cn'
 import { FieldFooter } from './FieldFooter'
 import { FieldLabel } from './FieldLabel'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './Select'
+import { useStableId } from '../utils/useStableId'
 
 type SelectFieldOption<TValue extends string> = {
   value: TValue
@@ -45,7 +45,7 @@ export const SelectField = <TValue extends string>({
   className,
   triggerClassName,
 }: SelectFieldProps<TValue>) => {
-  const generatedId = useId()
+  const generatedId = useStableId()
   const triggerId = id ?? generatedId
   const footerId = `${triggerId}-footer`
   const selectedLabel = options.find((option) => option.value === value)?.label ?? valueLabel

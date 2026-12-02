@@ -1,5 +1,5 @@
 import { createContext, type ComponentChildren, type ComponentProps, type VNode } from 'preact'
-import { useContext, useId, useMemo, useState } from 'preact/hooks'
+import { useContext, useMemo, useState } from 'preact/hooks'
 
 import * as combobox from '@zag-js/combobox'
 import { SearchIcon } from 'lucide-preact'
@@ -9,6 +9,7 @@ import { mergeProps, normalizeProps, useMachine, type PropTypes } from '../zag'
 import { useSafeLayoutEffect } from '../zag/use-layout-effect'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from './Dialog'
 import type { DialogProps } from '../utils/dialogRoot'
+import { useStableId } from '../utils/useStableId'
 
 /** Una opción en la colección de Zag: su posición en `items` es el valor. */
 type Entry = { key: string; item: unknown; text: string }
@@ -91,7 +92,7 @@ export const Command = <Item,>({
   const keys = useMemo(() => new Map<unknown, string>(entries.map((entry) => [entry.item, entry.key])), [items])
 
   const service = useMachine(combobox.machine, {
-    id: useId(),
+    id: useStableId(),
     collection,
     // En línea y siempre abierto: no se cierra al elegir ni guarda lo elegido (el `onClick` de cada opción actúa).
     open: true,

@@ -1,10 +1,11 @@
 import type { ComponentProps } from 'preact'
-import { useId, useLayoutEffect, useRef } from 'preact/hooks'
+import { useLayoutEffect, useRef } from 'preact/hooks'
 
 import * as zagSwitch from '@zag-js/switch'
 
 import { cn } from '../utils/cn'
 import { mergeProps, normalizeProps, useMachine } from '../zag'
+import { useStableId } from '../utils/useStableId'
 
 type SwitchProps = Omit<
   ComponentProps<'span'>,
@@ -49,7 +50,7 @@ export const Switch = ({
 }: SwitchProps) => {
   const invalid = ariaInvalid === true || ariaInvalid === 'true'
   const service = useMachine(zagSwitch.machine, {
-    id: useId(),
+    id: useStableId(),
     ids: id ? { hiddenInput: id } : undefined,
     checked,
     defaultChecked,

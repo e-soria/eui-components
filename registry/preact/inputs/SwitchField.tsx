@@ -1,8 +1,8 @@
 import type { ComponentChildren } from 'preact'
-import { useId } from 'preact/hooks'
 
 import { cn } from '../utils/cn'
 import { Switch } from './Switch'
+import { useStableId } from '../utils/useStableId'
 
 type SwitchFieldBaseProps = {
   id?: string
@@ -32,7 +32,7 @@ type SwitchFieldProps = SwitchFieldRowProps | SwitchFieldHeaderProps
 /** Switch con su etiqueta: toda la etiqueta es clickeable. */
 export const SwitchField = (props: SwitchFieldProps) => {
   const { id, label, checked, onCheckedChange, busy = false, className } = props
-  const generatedId = useId()
+  const generatedId = useStableId()
   const switchId = id ?? generatedId
   const descriptionId = `${switchId}-description`
   const isHeader = props.variant === 'header'

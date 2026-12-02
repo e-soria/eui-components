@@ -1,9 +1,9 @@
 import type { ComponentChildren, ComponentProps } from 'preact'
-import { useId } from 'preact/hooks'
 
 import { FieldFooter } from './FieldFooter'
 import { FieldLabel } from './FieldLabel'
 import { Textarea } from './Textarea'
+import { useStableId } from '../utils/useStableId'
 
 type TextareaFieldProps = Omit<ComponentProps<typeof Textarea>, 'id' | 'required'> & {
   id?: string
@@ -25,7 +25,7 @@ export const TextareaField = ({
   'aria-describedby': describedByProp,
   ...textareaProps
 }: TextareaFieldProps) => {
-  const generatedId = useId()
+  const generatedId = useStableId()
   const textareaId = id ?? generatedId
   const footerId = `${textareaId}-footer`
   const describedBy = [describedByProp, error || hint ? footerId : null].filter(Boolean).join(' ')
