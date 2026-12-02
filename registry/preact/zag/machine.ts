@@ -357,8 +357,8 @@ function useProp<T>(value: T) {
   })
 }
 
+// React usa flushSync; aquí basta con correr fn en el acto, porque los bindables no controlados
+// ya exponen su valor nuevo de forma síncrona (ver bindable.ts).
 function flush(fn: VoidFunction) {
-  queueMicrotask(() => {
-    fn()
-  })
+  fn()
 }

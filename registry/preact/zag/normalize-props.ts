@@ -1,5 +1,6 @@
 // Portado de @zag-js/react@1.49.0 (MIT, Chakra Systems). Cambios: hooks de preact, sin flushSync, Portal de preact.
 import { createNormalizer } from "@zag-js/types"
+import { callAll } from "@zag-js/utils"
 import type { CSSProperties, HTMLAttributes, JSX } from "preact"
 
 // Distributivo: las props de <input> en Preact son una unión discriminada por `type`.
@@ -21,7 +22,8 @@ const isTextual = (props: Record<string, any>) => props.type !== "checkbox" && p
 export const normalizeProps = createNormalizer<PropTypes>((props: Record<string, any>) => {
   const result: Record<string, any> = {}
   for (const key in props) {
-    if (key === "onChange" && isTextual(props)) result.onInput = props[key]
+    if (key === "onChange" && isTextual(props)) result.onInput = callAll(result.onInput, props[key])
+    else if (key === "onInput") result.onInput = callAll(props[key], result.onInput)
     else result[KEY_MAP[key] ?? key] = props[key]
   }
   return result

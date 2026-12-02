@@ -1,4 +1,7 @@
 // Portado de @zag-js/react@1.49.0 (MIT, Chakra Systems). Cambios: hooks de preact, sin flushSync, Portal de preact.
+// Desviación: sin flushSync, Preact repinta en un microtask posterior. Para que dos `send` en el mismo
+// tick vean el estado nuevo, en modo no controlado `set` actualiza `ref`/`prevValue` al instante y
+// `get()` lee de `ref`; el repintado sigue llegando por setValue. En modo controlado manda la prop.
 import type { Bindable, BindableParams } from "@zag-js/core"
 import { isFunction } from "@zag-js/utils"
 import { useEffect, useRef, useState } from "preact/hooks"
@@ -30,14 +33,18 @@ export function useBindable<T>(props: () => BindableParams<T>): Bindable<T> {
       console.log(`[bindable > ${props().debug}] setValue`, { next, prev })
     }
 
-    if (!controlled) setValue(next)
+    if (!controlled) {
+      valueRef.current = next
+      prevValue.current = next
+      setValue(next)
+    }
     if (!eq(next, prev)) {
       props().onChange?.(next, prev)
     }
   }
 
   function get(): T {
-    return (controlled ? props().value : value) as T
+    return (controlled ? props().value : valueRef.current) as T
   }
 
   return {
