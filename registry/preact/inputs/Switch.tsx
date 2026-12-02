@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'preact'
-import { useId } from 'preact/hooks'
+import { useId, useLayoutEffect, useRef } from 'preact/hooks'
 
 import * as zagSwitch from '@zag-js/switch'
 
@@ -62,6 +62,12 @@ export const Switch = ({
     value,
   })
   const api = zagSwitch.connect(service, normalizeProps)
+  // Zag solo resincroniza input.checked cuando cambia su contexto: en controlado, si el padre
+  // ignora el cambio, el input nativo quedaría distinto de api.checked.
+  const inputRef = useRef<HTMLInputElement>(null)
+  useLayoutEffect(() => {
+    if (inputRef.current) inputRef.current.checked = api.checked
+  })
   // Estado de base-ui que leen las clases del control y del thumb.
   const state = {
     'data-checked': api.checked ? '' : undefined,
@@ -106,6 +112,7 @@ export const Switch = ({
       </span>
       {/* El input real cubre el control: recibe clic y foco. Zag 1.49 no le pone role="switch". */}
       <input
+        ref={inputRef}
         {...({
           ...inputProps,
           role: 'switch',

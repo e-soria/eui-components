@@ -59,6 +59,7 @@ describe('Switch', () => {
     await vi.waitFor(() => expect(onCheckedChange).toHaveBeenCalledWith(true))
     await act(async () => {})
     expect(screen.getByRole('switch').getAttribute('aria-checked')).toBe('false')
+    expect((screen.getByRole('switch') as HTMLInputElement).checked).toBe(false)
     expect(control().hasAttribute('data-unchecked')).toBe(true)
   })
 

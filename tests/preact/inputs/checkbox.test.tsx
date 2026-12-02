@@ -77,6 +77,7 @@ describe('Checkbox', () => {
     fireEvent.click(screen.getByRole('checkbox'))
     await vi.waitFor(() => expect(onCheckedChange).toHaveBeenCalledWith(true))
     await act(async () => {})
+    expect((screen.getByRole('checkbox') as HTMLInputElement).checked).toBe(false)
     expect(control().hasAttribute('data-unchecked')).toBe(true)
   })
 
@@ -97,6 +98,15 @@ describe('Checkbox', () => {
     expect(control().hasAttribute('data-indeterminate')).toBe(true)
   })
 
+  test('indeterminate: el input nativo sigue a la prop', () => {
+    const { rerender } = render(<Checkbox aria-label="Todos" checked={false} indeterminate />)
+    const input = screen.getByRole('checkbox') as HTMLInputElement
+    expect(input.indeterminate).toBe(true)
+    rerender(<Checkbox aria-label="Todos" checked={false} indeterminate={false} />)
+    expect(input.indeterminate).toBe(false)
+    expect(input.checked).toBe(false)
+  })
+
   test('id y aria-* van al input; aria-invalid también al control', () => {
     render(<Checkbox id="cb" aria-label="Leer" aria-invalid aria-describedby="e" />)
     const input = screen.getByRole('checkbox')
@@ -111,6 +121,7 @@ describe('Checkbox', () => {
     const { unmount } = render(<Checkbox aria-label="Leer" />)
     act(() => unmount())
     expect(error).not.toHaveBeenCalled()
+    error.mockRestore()
   })
 })
 

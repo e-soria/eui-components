@@ -48,6 +48,7 @@ test('desmontar no deja errores ni avisos', () => {
   const { unmount } = render(<Toggle />)
   unmount()
   expect(error).not.toHaveBeenCalled()
+  error.mockRestore()
 })
 
 test('SSR: renderiza sin tocar window', () => {

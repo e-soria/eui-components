@@ -122,6 +122,30 @@ describe('Select', () => {
     expect(trigger().hasAttribute('data-popup-open')).toBe(false)
   })
 
+  test('elegir con teclado devuelve el foco al trigger y notifica onOpenChange', async () => {
+    const onOpenChange = vi.fn()
+    render(
+      <Select onOpenChange={onOpenChange}>
+        <SelectTrigger aria-label="Fruta">
+          <SelectValue placeholder="Elige" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="apple">Manzana</SelectItem>
+          <SelectItem value="banana">Plátano</SelectItem>
+        </SelectContent>
+      </Select>,
+    )
+    trigger().focus()
+    fireEvent.keyDown(trigger(), { key: 'ArrowDown', code: 'ArrowDown' })
+    await vi.waitFor(() => expect(isOpen()).toBe(true))
+    const lb = screen.getByRole('listbox')
+    fireEvent.keyDown(lb, { key: 'ArrowDown' })
+    fireEvent.keyDown(lb, { key: 'Enter' })
+    await vi.waitFor(() => expect(isOpen()).toBe(false))
+    await vi.waitFor(() => expect(document.activeElement).toBe(trigger()))
+    expect(onOpenChange.mock.calls.map((c) => c[0])).toEqual([true, false])
+  })
+
   test('Escape cierra sin cambiar el valor', async () => {
     const onValueChange = vi.fn()
     render(<Demo defaultValue="apple" onValueChange={onValueChange} />)
@@ -269,6 +293,7 @@ describe('Select', () => {
     await open()
     act(() => unmount())
     expect(error).not.toHaveBeenCalled()
+    error.mockRestore()
   })
 })
 

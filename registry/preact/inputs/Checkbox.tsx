@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'preact'
-import { useId } from 'preact/hooks'
+import { useId, useLayoutEffect, useRef } from 'preact/hooks'
 
 import * as checkbox from '@zag-js/checkbox'
 import { CheckIcon } from 'lucide-preact'
@@ -75,6 +75,15 @@ export const Checkbox = ({
   })
   const api = checkbox.connect(service, normalizeProps)
   const state = stateAttrs(api)
+  // Zag solo resincroniza el input nativo cuando cambia su contexto: en controlado, si el padre
+  // ignora el cambio, checked/indeterminate del input quedarían distintos de los de api.
+  const inputRef = useRef<HTMLInputElement>(null)
+  useLayoutEffect(() => {
+    const input = inputRef.current
+    if (!input) return
+    input.checked = api.checked
+    input.indeterminate = api.indeterminate
+  })
 
   // base-ui pinta el root como <span>: un <label> aquí quedaría anidado en el de CheckboxField.
   const { htmlFor: _htmlFor, ...rootProps } = api.getRootProps() as Record<string, any>
@@ -116,6 +125,7 @@ export const Checkbox = ({
         ) : null}
       </span>
       <input
+        ref={inputRef}
         {...inputProps}
         aria-label={ariaLabel}
         onClick={onClick}
