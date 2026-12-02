@@ -24,6 +24,7 @@
     "@testing-library/preact": "^3.2.6",
     "@zag-js/checkbox": "^1.49.0",
     "@zag-js/core": "^1.49.0",
+    "@zag-js/select": "^1.49.0",
     "@zag-js/store": "^1.49.0",
     "@zag-js/switch": "^1.49.0",
     "@zag-js/toggle-group": "^1.49.0",
