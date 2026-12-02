@@ -30,7 +30,12 @@ type ProgressProps = Omit<ComponentProps<'div'>, 'className' | 'value'> &
 export const Progress = ({ className, size = 'md', value, min = 0, max = 100, ...props }: ProgressProps) => {
   const indicatorRef = useRef<HTMLDivElement>(null)
   const indeterminate = value == null
-  const percent = indeterminate ? null : Math.min(100, Math.max(0, ((value - min) / (max - min)) * 100))
+  // Con un rango vacío o invertido (max <= min) no hay fracción que calcular: 0 %.
+  const percent = indeterminate
+    ? null
+    : max > min
+      ? Math.min(100, Math.max(0, ((value - min) / (max - min)) * 100))
+      : 0
 
   // El ancho se pone desde el cliente por CSSOM: un atributo `style` en el HTML lo bloquea la CSP estricta.
   useLayoutEffect(() => {
@@ -57,7 +62,11 @@ export const Progress = ({ className, size = 'md', value, min = 0, max = 100, ..
         <div
           ref={indicatorRef}
           data-slot="progress-indicator"
-          className="h-full bg-brand transition-[width] duration-700 ease-linear motion-reduce:transition-none"
+          className={cn(
+            'h-full bg-brand transition-[width] duration-700 ease-linear motion-reduce:transition-none',
+            // Antes de hidratar no hay ancho: sin esto el SSR pintaría la barra llena.
+            'w-0',
+          )}
         />
       </div>
     </div>

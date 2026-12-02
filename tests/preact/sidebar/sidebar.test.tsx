@@ -210,6 +210,35 @@ describe('Sidebar', () => {
     expect(tip()!.getAttribute('data-side')).toBe('right')
   })
 
+  test('solo onOpenChange (sin open): el sidebar alterna y avisa', () => {
+    const onOpenChange = vi.fn()
+    render(<Demo onOpenChange={onOpenChange} />)
+    fireEvent.click(trigger())
+    expect(sidebar().getAttribute('data-state')).toBe('collapsed')
+    expect(onOpenChange).toHaveBeenLastCalledWith(false)
+    fireEvent.click(trigger())
+    expect(sidebar().getAttribute('data-state')).toBe('expanded')
+    expect(onOpenChange).toHaveBeenLastCalledWith(true)
+  })
+
+  test('controlado: solo avisa, el estado lo manda open', () => {
+    const onOpenChange = vi.fn()
+    render(<Demo open onOpenChange={onOpenChange} />)
+    fireEvent.click(trigger())
+    expect(onOpenChange).toHaveBeenCalledWith(false)
+    expect(sidebar().getAttribute('data-state')).toBe('expanded')
+  })
+
+  test('la hoja móvil se cierra al pasar a escritorio y no reaparece al volver a móvil', async () => {
+    mobile = true
+    render(<Demo />)
+    fireEvent.click(trigger())
+    await vi.waitFor(() => expect(sheet()).not.toBeNull())
+    act(() => setMobile(false))
+    act(() => setMobile(true))
+    await vi.waitFor(() => expect(sheet()).toBeNull())
+  })
+
   test('móvil: hoja que abre con el trigger, con nombre, y cierra con Escape devolviendo el foco', async () => {
     mobile = true
     render(<Demo />)

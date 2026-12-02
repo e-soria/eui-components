@@ -18,6 +18,49 @@ const byName = (name: string) => items().find((el) => el.textContent?.includes(n
 const key = (k: string) => fireEvent.keyDown(document.activeElement!, { key: k })
 
 describe('ActionBar', () => {
+  test('Alt+Flecha, Ctrl+Home y similares no se interceptan', () => {
+    render(<Demo />)
+    byName('Guardar').focus()
+    for (const init of [
+      { key: 'ArrowLeft', altKey: true },
+      { key: 'Home', ctrlKey: true },
+      { key: 'End', metaKey: true },
+      { key: 'ArrowRight', shiftKey: true },
+    ]) {
+      expect(fireEvent.keyDown(document.activeElement!, init)).toBe(true)
+      expect(document.activeElement).toBe(byName('Guardar'))
+    }
+  })
+
+  test('MutationObserver: un elemento que se deshabilita tras montar cede el tabulable', async () => {
+    render(
+      <ActionBar ariaLabel="Acciones">
+        <ActionBarAction icon={<svg />} label="Uno" onClick={() => {}} />
+        <ActionBarAction icon={<svg />} label="Dos" onClick={() => {}} />
+      </ActionBar>,
+    )
+    expect(byName('Uno').tabIndex).toBe(0)
+    byName('Uno').setAttribute('disabled', '')
+    await vi.waitFor(() => expect(byName('Dos').tabIndex).toBe(0))
+    expect(byName('Uno').tabIndex).toBe(-1)
+  })
+
+  test('MutationObserver: un elemento añadido tras montar se alcanza con flechas', async () => {
+    render(
+      <ActionBar ariaLabel="Acciones">
+        <ActionBarAction icon={<svg />} label="Uno" onClick={() => {}} />
+      </ActionBar>,
+    )
+    const extra = document.createElement('button')
+    extra.textContent = 'Extra'
+    extra.setAttribute('data-toolbar-item', '')
+    toolbar().appendChild(extra)
+    await vi.waitFor(() => expect(extra.tabIndex).toBe(-1))
+    byName('Uno').focus()
+    key('ArrowRight')
+    expect(document.activeElement).toBe(extra)
+  })
+
   test('role toolbar con aria-orientation y aria-label', () => {
     render(<Demo />)
     expect(toolbar().getAttribute('aria-orientation')).toBe('horizontal')

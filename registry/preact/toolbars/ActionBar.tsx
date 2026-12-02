@@ -50,6 +50,7 @@ const useRovingFocus = () => {
   }
 
   const onKeyDown = (event: TargetedKeyboardEvent<HTMLDivElement>) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
     const root = rootRef.current
     const current = (event.target as HTMLElement).closest<HTMLElement>(ITEM)
     if (!root || !current) return

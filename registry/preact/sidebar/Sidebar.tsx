@@ -63,13 +63,18 @@ export const SidebarProvider = ({
 
   const setOpen = useCallback(
     (nextOpen: boolean) => {
-      if (onOpenChange) onOpenChange(nextOpen)
-      else setUncontrolledOpen(nextOpen)
+      if (openProp === undefined) setUncontrolledOpen(nextOpen)
+      onOpenChange?.(nextOpen)
       // El layout del servidor la lee para pintar el sidebar como se dejó, sin un salto al cargar.
       document.cookie = `${SIDEBAR_COOKIE_NAME}=${nextOpen}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}; SameSite=Lax`
     },
-    [onOpenChange],
+    [openProp, onOpenChange],
   )
+
+  // La hoja móvil no sobrevive al cambio a escritorio: al volver a móvil parte cerrada.
+  useEffect(() => {
+    if (!isMobile) setOpenMobile(false)
+  }, [isMobile])
 
   const toggleSidebar = useCallback(() => {
     if (isMobile) setOpenMobile((isOpen) => !isOpen)
